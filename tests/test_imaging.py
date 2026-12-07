@@ -229,3 +229,56 @@ def test_mock_provider_cache_and_full_raster_embedding_export(tmp_path: Path) ->
     )
     assert report.passed, report.issues
     assert report.metrics.generated_asset_count == 1
+
+
+def test_host_llm_provider_and_base64_pregenerated_image(tmp_path: Path) -> None:
+    import base64
+
+    settings = InkMindSettings(
+        workspace_roots=[tmp_path],
+        output_dir=tmp_path / "out",
+        image_provider="host_llm",
+        image_cache_dir=tmp_path / "cache",
+    )
+    provider = get_image_provider(settings)
+    assert provider.name == "host_llm"
+    assert provider.is_configured is False
+
+    mgr = ImageGenerationManager(provider=provider, settings=settings)
+
+    # Without attached image -> explicitly awaits host LLM native image
+    concept_pending = Concept(
+        name="Cellular Respiration",
+        definition="Conversion of glucose into ATP.",
+        explanation="Occurs in glycolysis and mitochondria.",
+        visual_plan=VisualPlan(
+            priority=IllustrationPriority.ESSENTIAL,
+            visual_type=VisualType.GENERATED_ILLUSTRATION,
+            subject="Mitochondrion inner cristae cross-section",
+            labels=["Cristae", "Matrix"],
+        ),
+    )
+    pending_asset = mgr.generate_for_concept(concept_pending)
+    assert pending_asset.status == "awaiting_host_llm_image"
+    assert pending_asset.file_path is None
+
+    # With data URI generated natively by the host LLM -> QC validated & cached
+    data_uri = f"data:image/png;base64,{base64.b64encode(_sample_png_bytes(480, 360)).decode('ascii')}"
+    concept_attached = Concept(
+        name="Cellular Respiration",
+        definition="Conversion of glucose into ATP.",
+        explanation="Occurs in glycolysis and mitochondria.",
+        visual_plan=VisualPlan(
+            priority=IllustrationPriority.ESSENTIAL,
+            visual_type=VisualType.GENERATED_ILLUSTRATION,
+            subject="Mitochondrion inner cristae cross-section",
+            labels=["Cristae", "Matrix"],
+            pregenerated_image_base64=data_uri,
+        ),
+    )
+    attached = mgr.generate_for_concept(concept_attached)
+    assert attached.status == "generated"
+    assert attached.metadata.provider == "host_llm"
+    assert attached.metadata.provider_mode == "pregenerated"
+    assert attached.file_path is not None and Path(attached.file_path).exists()
+

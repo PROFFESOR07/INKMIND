@@ -139,6 +139,13 @@ class VisualPlan(BaseModel):
         default=None,
         description="Optional path to an already-generated raster illustration supplied by user/agent.",
     )
+    pregenerated_image_base64: str | None = Field(
+        default=None,
+        description=(
+            "Optional raw base64 string or `data:image/...;base64,...` URI of an illustration generated "
+            "natively by the host LLM (ChatGPT, Claude, Gemini) without an external image API key."
+        ),
+    )
 
     @model_validator(mode="before")
     @classmethod
@@ -178,7 +185,7 @@ class GeneratedAsset(BaseModel):
     prompt_used: str = ""
     status: str = Field(
         default="generated",
-        description="generated | cached | pending_no_provider | failed | mocked",
+        description="generated | cached | pending_no_provider | awaiting_host_llm_image | failed | mocked",
     )
     metadata: AssetMetadata = Field(default_factory=AssetMetadata)
     overlay_labels: list[str] = Field(default_factory=list)

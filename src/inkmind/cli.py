@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     p_build.add_argument("--theme", default="academic_sketchbook", choices=[t.value for t in ThemeName])
     p_build.add_argument("--density", default="compact", choices=[d.value for d in ContentDensity])
     p_build.add_argument("--handwriting", default=None, choices=list(HANDWRITING_PROFILES.keys()))
-    p_build.add_argument("--image-provider", default="none", help="none | openai | gemini | local_sd | local_flux")
+    p_build.add_argument("--image-provider", default="none", help="none | host_llm | openai | gemini | local_sd | local_flux")
     p_build.add_argument("--image-quality", default="standard", choices=["standard", "high"])
     p_build.add_argument("--no-images", action="store_true", help="Disable visual planning/image generation.")
     p_build.add_argument("--level", default=None, choices=[lvl.value for lvl in LearnerLevel])
@@ -77,6 +77,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_mcp = sub.add_parser("serve", help="Start the InkMind 2.0 MCP server.")
     p_mcp.add_argument("--transport", default="stdio", choices=["stdio", "sse", "streamable-http"])
+    p_mcp.add_argument("--host", default="127.0.0.1", help="Bind host for HTTP/SSE transports.")
+    p_mcp.add_argument("--port", type=int, default=8000, help="Bind port for HTTP/SSE transports.")
+    p_mcp.add_argument("--allowed-hosts", default="", help="Comma-separated Host headers for tunneled web MCP clients.")
+    p_mcp.add_argument("--allow-remote-hosts", action="store_true", help="Allow remote tunnel hosts (ngrok/Cloudflare Tunnel).")
+    p_mcp.add_argument("--stateless-http", action="store_true", help="Run Streamable HTTP in stateless mode for web connectors.")
 
     args = parser.parse_args(argv)
     settings = InkMindSettings(
@@ -135,10 +140,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "serve":
-        from inkmind.mcp.server import create_mcp_server
+        from inkmind.mcp.server import run_mcp_server
 
-        srv = create_mcp_server(settings)
-        srv.run(transport=args.transport)
+        extra_hosts = [h.strip() for h in args.allowed_hosts.split(",") if h.strip()]
+        run_mcp_server(
+            transport=args.transport,
+            host=args.host,
+            port=args.port,
+            allowed_hosts=extra_hosts,
+            allow_remote_hosts=args.allow_remote_hosts,
+            stateless_http=args.stateless_http,
+            settings=settings,
+        )
         return 0
 
     if args.command == "build":

@@ -44,6 +44,7 @@ async def test_mcp_server_registers_all_fifteen_tools(tmp_path: Path) -> None:
         "generate_notes",
         "create_visual_plan",
         "generate_illustration",
+        "attach_illustration",
         "generate_diagram",
         "render_handwriting",
         "compose_page",
@@ -82,7 +83,7 @@ async def test_mcp_v2_tools_end_to_end_and_sandboxing(tmp_path: Path) -> None:
     assert hw_res["svg"].startswith("<svg")
     assert hw_res["backend_used"] == "local_kinematic"
 
-    # 2. generate_illustration (honestly reports unconfigured provider without faking)
+    # 2. generate_illustration (honestly reports unconfigured provider & compiled host prompt without faking)
     ill_res = _extract_payload(
         await server.call_tool(
             "generate_illustration",
@@ -91,6 +92,32 @@ async def test_mcp_v2_tools_end_to_end_and_sandboxing(tmp_path: Path) -> None:
     )
     assert ill_res["status"] == "pending_no_provider"
     assert ill_res["file_path"] is None
+    assert "host_llm_instructions" in ill_res and ill_res["compiled_prompt"]
+
+    # 2b. Host-LLM delegation via attach_illustration (no API key needed)
+    import base64
+    import io
+
+    from PIL import Image, ImageDraw
+
+    buf = io.BytesIO()
+    im = Image.new("RGB", (400, 300), (245, 240, 232))
+    ImageDraw.Draw(im).line([(40, 220), (200, 80), (360, 200)], fill=(30, 64, 175), width=5)
+    im.save(buf, format="PNG")
+    b64_payload = f"data:image/png;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
+    att_res = _extract_payload(
+        await server.call_tool(
+            "attach_illustration",
+            {
+                "concept_name": "Loss Valley",
+                "image_base64": b64_payload,
+                "labels": ["Loss", "Minimum"],
+            },
+        )
+    )
+    assert att_res["status"] == "generated"
+    assert Path(att_res["pregenerated_asset_path"]).exists()
+    assert att_res["visual_plan_snippet"]["pregenerated_asset_path"] == att_res["pregenerated_asset_path"]
 
     # 3. create_notebook with default compact density & academic_sketchbook
     nb_res = _extract_payload(
@@ -143,12 +170,18 @@ async def test_mcp_v2_tools_end_to_end_and_sandboxing(tmp_path: Path) -> None:
     prev_res = _extract_payload(
         await server.call_tool(
             "preview_notebook",
-            {"notebook": sty_res["notebook"], "output_dir": str(out_dir / "previews"), "run_vision_review": True},
+            {
+                "notebook": sty_res["notebook"],
+                "output_dir": str(out_dir / "previews"),
+                "run_vision_review": True,
+                "return_base64": True,
+            },
         )
     )
     assert prev_res["page_count"] >= 1
     assert Path(prev_res["preview_pages"][0]).exists()
     assert prev_res["vision_review_status"] == "skipped_no_vision_provider"
+    assert prev_res["preview_images_base64"][0].startswith("data:image/png;base64,")
 
     # 5. Path sandboxing check outside workspace
     outside_file = tmp_path / "outside.txt"
@@ -168,3 +201,17 @@ def test_settings_parses_comma_separated_workspace_roots(monkeypatch: pytest.Mon
     cfg = InkMindSettings()
     assert cfg.workspace_roots == [dir_a.resolve(), dir_b.resolve()]
     assert cfg.output_dir == (tmp_path / "out").resolve()
+
+
+def test_remote_transport_security_configuration() -> None:
+    from inkmind.mcp.server import build_transport_security
+
+    sec_hosts = build_transport_security(host="127.0.0.1", port=8000, allowed_hosts=["demo.ngrok-free.app"])
+    assert sec_hosts is not None
+    assert sec_hosts.enable_dns_rebinding_protection is True
+    assert "demo.ngrok-free.app" in sec_hosts.allowed_hosts
+
+    sec_open = build_transport_security(host="127.0.0.1", port=8000, allow_remote_hosts=True)
+    assert sec_open is not None
+    assert sec_open.enable_dns_rebinding_protection is False
+

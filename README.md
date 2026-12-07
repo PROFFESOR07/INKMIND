@@ -7,7 +7,7 @@ An open-source, model-independent AI learning notebook engine that transforms PD
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![CI](https://github.com/PROFFESOR07/INKMIND/actions/workflows/ci.yml/badge.svg)](https://github.com/PROFFESOR07/INKMIND/actions/workflows/ci.yml)
-[![MCP Server: 15 Tools](https://img.shields.io/badge/MCP-15_Tools-6B4FBB)](docs/MCP_SETUP.md)
+[![MCP Server: 16 Tools](https://img.shields.io/badge/MCP-16_Tools-6B4FBB)](docs/MCP_SETUP.md)
 
 [GitHub Repository](https://github.com/PROFFESOR07/INKMIND) · [Showcase Gallery](docs/SHOWCASE.md) · [Quick Start](#quick-start) · [Slash Commands & Cross-LLM Setup](#agent-integrations--slash-commands) · [Good First Issues](docs/GOOD_FIRST_ISSUES.md)
 
@@ -67,7 +67,7 @@ InkMind is built around three core design rules:
 | Paper composer (`compact`, `descriptive`, `revision`, `continuous`) | **Implemented** | Cross-page continuous packing minimizes trailing whitespace; 6 themes + `custom` |
 | Deterministic SVG diagrams (8 types) | **Implemented** | `flowchart`, `concept_map`, `mind_map`, `timeline`, `comparison`, `process`, `math_illustration`, `annotated_illustration` |
 | 5 export formats (`PDF`, `PNG`, `SVG`, `HTML`, `Markdown`) | **Implemented** | Playwright Chromium PDF/PNG, layered SVG groups, searchable offline HTML + KaTeX |
-| 15-tool FastMCP server (`inkmind-mcp`) & 8 slash skills | **Implemented** | Path-sandboxed (`workspace_roots`, `output_dir`) with `parse_skill_command` |
+| 16-tool FastMCP server (`inkmind-mcp`) & 8 slash skills | **Implemented** | Local `stdio` & remote `streamable-http` (`chatgpt.com`, `claude.ai`, `gemini.google.com/devmode`) |
 | Scanned-PDF OCR (`pytesseract`) | **Optional extra** | Requires `pip install -e ".[ocr]"` + local `tesseract` binary |
 | Paid/Local AI raster image adapters | **Opt-in adapters** | `openai`, `gemini`, `local_sd`, `local_flux`; tested via mocks/fixtures without API keys |
 | Neural stroke synthesis (`HttpSynthesisBackend`) | **Extension interface** | Adapter contract implemented; requires an external synthesis server URL (no bundled ML weights) |
@@ -139,7 +139,8 @@ python examples/demos/generate_cell_showcase.py
 
 | Mode | Environment Configuration | Cost / Requirement |
 | :--- | :--- | :--- |
-| **Offline / Safe Default** | `INKMIND_IMAGE_PROVIDER=none` | Free; uses deterministic SVGs & optional `pregenerated_asset_path` |
+| **Offline / Safe Default** | `INKMIND_IMAGE_PROVIDER=none` | Free; uses deterministic SVGs & optional `pregenerated_asset_path` / `base64` |
+| **Host-LLM Native Mode** | `INKMIND_IMAGE_PROVIDER=host_llm` | Free; connected LLM draws sketches natively & attaches via `attach_illustration` |
 | **OpenAI Images** | `INKMIND_IMAGE_PROVIDER=openai`, `INKMIND_IMAGE_MODEL=gpt-image-1`, `INKMIND_IMAGE_API_KEY=...` | Paid external OpenAI API |
 | **Google Gemini / Imagen** | `INKMIND_IMAGE_PROVIDER=gemini`, `INKMIND_IMAGE_MODEL=gemini-2.5-flash-image`, `INKMIND_IMAGE_API_KEY=...` | Paid external Gemini API |
 | **Local Stable Diffusion** | `INKMIND_IMAGE_PROVIDER=local_sd`, `INKMIND_IMAGE_BASE_URL=http://127.0.0.1:7860` | Free; local Automatic1111 WebUI (`--api`) |
@@ -151,7 +152,7 @@ Additional safeguards: SHA-256 disk caching (`INKMIND_IMAGE_CACHE_DIR`), `INKMIN
 
 ## Agent Integrations & Slash Commands
 
-InkMind ships both an interactive **15-tool MCP server** (`inkmind-mcp`) and **8 portable agent skills** under [`skills/`](skills/) (plus root [`SKILL.md`](SKILL.md)).
+InkMind ships both an interactive **16-tool MCP server** (`inkmind-mcp`) and **8 portable agent skills** under [`skills/`](skills/) (plus root [`SKILL.md`](SKILL.md)).
 
 ### Unified `/inkmind` Command & Help
 
@@ -250,6 +251,29 @@ INKMIND_IMAGE_PROVIDER = "none"
 </details>
 
 <details>
+<summary><b>Web AI Apps — ChatGPT (<code>chatgpt.com</code>), Claude (<code>claude.ai</code>), Gemini (<code>gemini.google.com/devmode</code>)</b></summary>
+
+Web chats run in the provider's cloud and connect over **HTTPS (`streamable-http` on `/mcp`)** rather than local `stdio`. Start InkMind locally in **Host-LLM image mode** (so ChatGPT/Claude/Gemini generate illustrations with **their own built-in image tools—no `INKMIND_IMAGE_API_KEY` needed**):
+
+```bash
+export INKMIND_WORKSPACE_ROOTS="$(pwd)"
+export INKMIND_OUTPUT_DIR="$(pwd)/output"
+export INKMIND_IMAGE_PROVIDER=host_llm
+
+inkmind-mcp --transport streamable-http --host 127.0.0.1 --port 8000 --stateless-http --allow-remote-hosts
+```
+
+In a second terminal, expose port `8000` over HTTPS (e.g. `ngrok http 8000` or `cloudflared tunnel --url http://127.0.0.1:8000`) and copy **`https://<your-tunnel-domain>/mcp`**:
+
+- **ChatGPT (`chatgpt.com`):** **Settings → Connectors → Advanced settings → Developer mode (On)** → **Create / Add custom MCP server** → paste `https://<your-tunnel-domain>/mcp` → check the warning box → enable **InkMind** under **`+`** in any chat.
+- **Claude Web (`claude.ai`):** **Customize → Connectors (`claude.ai/customize/connectors`) → `+` → Add custom connector** → paste `https://<your-tunnel-domain>/mcp`.
+- **Gemini (`gemini.google.com/devmode` / Connected Apps):** Register your HTTPS endpoint in **Gemini Apps Developer Mode** (or **Gemini Enterprise**); for terminal use, Gemini CLI reads local `stdio` in `~/.gemini/settings.json` with no tunnel.
+
+When prompting, tell the assistant to generate unlabelled educational sketches natively from InkMind's `compiled_prompt`, attach them via `attach_illustration`, and export the notebook.
+
+</details>
+
+<details>
 <summary><b>Cursor / Any MCP Client / Standalone Chat LLM (JSON → PDF)</b></summary>
 
 For Cursor or any stdio MCP host, configure command `"/ABSOLUTE/PATH/TO/INKMIND/.venv/bin/inkmind-mcp"` with `INKMIND_WORKSPACE_ROOTS` and `INKMIND_OUTPUT_DIR` pointing at your project folder.
@@ -262,7 +286,7 @@ inkmind build notes.json --from-json --theme illustrated_science_notebook --flow
 
 </details>
 
-See [`docs/INSTALLATION.md`](docs/INSTALLATION.md) and [`docs/MCP_SETUP.md`](docs/MCP_SETUP.md) for all 15 MCP tools and detailed setup steps.
+See [`docs/INSTALLATION.md`](docs/INSTALLATION.md) and [`docs/MCP_SETUP.md`](docs/MCP_SETUP.md) for all 16 MCP tools, Host-LLM image flow, and full connector guides.
 
 ---
 

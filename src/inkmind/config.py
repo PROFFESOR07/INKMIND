@@ -66,6 +66,14 @@ class InkMindSettings(BaseSettings):
     vision_model: str = ""
     vision_api_key: str = ""
 
+    # Remote / HTTP MCP Transport Security (for web connectors such as ChatGPT, Claude, Gemini)
+    mcp_allowed_hosts: str = ""
+    mcp_allow_remote_hosts: bool = False
+
+    def parsed_mcp_allowed_hosts(self) -> list[str]:
+        """Parse comma-separated host headers allowed on HTTP/SSE MCP transports."""
+        return [h.strip() for h in self.mcp_allowed_hosts.split(",") if h.strip()]
+
     @field_validator("workspace_roots", mode="before")
     @classmethod
     def _parse_workspace_roots(cls, value: object) -> list[Path]:

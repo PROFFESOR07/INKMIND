@@ -9,7 +9,7 @@ from inkmind.mcp.tools.export import run_export_notes
 from inkmind.mcp.tools.extract import run_extract_document
 from inkmind.mcp.tools.generate import run_generate_notes
 from inkmind.mcp.tools.handwriting import run_render_handwriting
-from inkmind.mcp.tools.illustration import run_generate_illustration
+from inkmind.mcp.tools.illustration import run_attach_illustration, run_generate_illustration
 from inkmind.mcp.tools.preview import run_preview_notebook
 from inkmind.mcp.tools.render import run_render_notes
 from inkmind.mcp.tools.style import run_update_notebook_style
@@ -18,6 +18,7 @@ from inkmind.mcp.tools.visual_plan import run_create_visual_plan
 
 __all__ = [
     "run_analyse_content",
+    "run_attach_illustration",
     "run_compose_page",
     "run_create_notebook",
     "run_create_visual_plan",

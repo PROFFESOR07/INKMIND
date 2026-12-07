@@ -369,16 +369,19 @@ def validate_notebook(
                             location=c.name,
                         )
                     )
-        elif asset.status == "pending_no_provider":
+        elif asset.status in {"pending_no_provider", "awaiting_host_llm_image"}:
             pending_illustration_count += 1
             issues.append(
                 QualityIssue(
                     severity=IssueSeverity.INFO,
                     category=IssueCategory.VISUAL_QUALITY,
                     code="PENDING_AI_ILLUSTRATION",
-                    message=f"Concept '{c.name}' has a pending AI illustration slot (no image provider configured).",
+                    message=f"Concept '{c.name}' has a pending AI illustration slot (no server image provider configured).",
                     location=c.name,
-                    suggestion="Configure INKMIND_IMAGE_PROVIDER (openai, gemini, local_sd, or local_flux) to generate raster art.",
+                    suggestion=(
+                        "Generate an image with the host LLM and attach via `attach_illustration` / "
+                        "`pregenerated_image_base64`, or configure INKMIND_IMAGE_PROVIDER."
+                    ),
                 )
             )
 

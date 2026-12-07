@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,7 @@ def run_preview_notebook(
     output_dir: str | None = None,
     dpi: int = 120,
     run_vision_review: bool = False,
+    return_base64: bool = False,
     settings: InkMindSettings | None = None,
 ) -> dict[str, Any]:
     """Generate PNG page previews for visual inspection and optional vision-model QA."""
@@ -42,10 +44,16 @@ def run_preview_notebook(
     if run_vision_review:
         vision_status, vision_notes = review_pages_with_vision(png_paths, settings=cfg)
 
-    return {
+    result: dict[str, Any] = {
         "preview_pages": [str(p) for p in png_paths],
         "page_count": len(png_paths),
         "pages": bundle.metadata.get("pages", []),
         "vision_review_status": vision_status,
         "vision_review_notes": vision_notes,
     }
+    if return_base64:
+        result["preview_images_base64"] = [
+            f"data:image/png;base64,{base64.b64encode(Path(p).read_bytes()).decode('ascii')}"
+            for p in png_paths[:6]
+        ]
+    return result

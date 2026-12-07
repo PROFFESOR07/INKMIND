@@ -448,7 +448,7 @@ def render_skill_command_help() -> str:
         "  --diagrams / timeline / mindmap Emphasize crisp InkMind vector SVG diagrams\n"
         "  --theme <sketchbook|whiteboard|engineering|science|journal>\n"
         "  --level <beginner|intermediate|advanced|exam_revision>\n"
-        "  --provider <openai|gemini|local_sd|local_flux|none>  --quality <standard|high>\n"
+        "  --provider <host_llm|none|openai|gemini|local_sd|local_flux>  --quality <standard|high>\n"
         "  --landscape | --portrait | --a4 | --letter | --pdf-only | --preview | --help\n\n"
         "Shortcut Slash Commands:\n"
         "  /inkmind-help        Show this command & feature reference\n"

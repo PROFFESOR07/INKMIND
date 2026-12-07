@@ -1,11 +1,11 @@
 # InkMind 2.0 Architecture
 
-InkMind 2.0 separates visual notebook generation into **three independent engines** layered beneath the portable Agent Skill (`SKILL.md`), slash-command router (`skill_router.py`), and 15-tool MCP Server (`inkmind-mcp`).
+InkMind 2.0 separates visual notebook generation into **three independent engines** layered beneath the portable Agent Skill (`SKILL.md`), slash-command router (`skill_router.py`), and 16-tool MCP Server (`inkmind-mcp`).
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ Layer A: Portable Agent Skill (SKILL.md + skill_router + 8 skills)      │
-│ Layer B: FastMCP / MCPServer v2 (15 Tools in inkmind.mcp.server)        │
+│ Layer B: FastMCP / MCPServer v2 (16 Tools in inkmind.mcp.server)        │
 └──────┬──────────────────────┬───────────────────────┬───────────────────┘
        │                      │                       │
 ┌──────▼──────────┐ ┌─────────▼───────────┐ ┌─────────▼───────────────────┐

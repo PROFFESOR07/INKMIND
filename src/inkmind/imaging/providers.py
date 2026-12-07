@@ -46,6 +46,31 @@ class NullImageProvider(ImageProvider):
         )
 
 
+class HostLLMImageProvider(ImageProvider):
+    """Explicit delegation mode telling the calling LLM to generate illustrations natively."""
+
+    name = "host_llm"
+    mode = ProviderMode.NONE
+    model = "host-native"
+
+    @property
+    def is_configured(self) -> bool:
+        return False
+
+    def generate_image(
+        self,
+        prompt: ImagePrompt,
+        *,
+        quality: str = "standard",
+        transparent_background: bool = False,
+    ) -> ProviderImageOutput:
+        raise ImageGenerationError(
+            "Host LLM delegation active (INKMIND_IMAGE_PROVIDER=host_llm). Generate the image using the "
+            "calling LLM's native image tool and attach it via `attach_illustration` or "
+            "`pregenerated_image_base64` / `pregenerated_asset_path`."
+        )
+
+
 class OpenAIImageProvider(ImageProvider):
     """Adapter for OpenAI Images API (`gpt-image-1` or `dall-e-3`)."""
 
@@ -385,6 +410,8 @@ def get_image_provider(
 
     if kind in {"", "none", "null", "off", "disabled"}:
         return NullImageProvider()
+    if kind in {"host_llm", "host", "agent", "client_llm", "self"}:
+        return HostLLMImageProvider()
     if kind == "openai":
         return OpenAIImageProvider(
             api_key=cfg.image_api_key,
@@ -414,5 +441,5 @@ def get_image_provider(
 
     raise ImageGenerationError(
         f"Unknown INKMIND_IMAGE_PROVIDER '{kind}'. "
-        "Supported: none, openai, gemini, local_sd, local_flux."
+        "Supported: none, host_llm, openai, gemini, local_sd, local_flux."
     )

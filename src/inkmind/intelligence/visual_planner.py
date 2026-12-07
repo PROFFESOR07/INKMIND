@@ -190,6 +190,7 @@ def create_visual_plan_for_notebook(
                         "placement": plan.placement.value,
                         "subject": plan.subject,
                         "labels": plan.labels,
+                        "compiled_prompt": plan.image_prompt.to_provider_prompt() if plan.image_prompt else None,
                         "rationale": plan.rationale,
                     }
                 )
