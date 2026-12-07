@@ -9,8 +9,8 @@ from inkmind.imaging.manager import ImageGenerationManager
 from inkmind.imaging.providers import get_image_provider
 from inkmind.schemas.concept import Concept
 from inkmind.schemas.visual import (
-    ImagePrompt,
     IllustrationPriority,
+    ImagePrompt,
     VisualPlacement,
     VisualPlan,
     VisualType,

@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     p_build.add_argument("--image-provider", default="none", help="none | openai | gemini | local_sd | local_flux")
     p_build.add_argument("--image-quality", default="standard", choices=["standard", "high"])
     p_build.add_argument("--no-images", action="store_true", help="Disable visual planning/image generation.")
-    p_build.add_argument("--level", default=None, choices=[l.value for l in LearnerLevel])
+    p_build.add_argument("--level", default=None, choices=[lvl.value for lvl in LearnerLevel])
     p_build.add_argument("--mode", default="comprehensive", choices=[m.value for m in NoteMode])
     p_build.add_argument("--page-size", default="A4_portrait", choices=[p.value for p in PageSize])
     p_build.add_argument("--orientation", default="portrait", choices=[o.value for o in PageOrientation])

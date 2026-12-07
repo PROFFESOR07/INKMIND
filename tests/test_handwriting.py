@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import httpx
 
@@ -18,7 +17,7 @@ from inkmind.handwriting import (
     render_text_as_handwriting_svg_paths,
     resolve_handwriting_style,
 )
-from inkmind.schemas import HandwritingBackendType, ThemeName
+from inkmind.schemas import ThemeName
 
 
 def test_handwriting_profiles_and_exact_text_preservation() -> None:

@@ -1,0 +1,42 @@
+name: Feature Request
+description: Propose a new diagram generator, theme, extractor, MCP capability, or export format
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or learning need
+      description: What learning workflow, diagram style, or file format is hard or missing today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API, CLI flag, theme variable, or diagram behavior you have in mind.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Document extraction (`extraction/`)
+        - Pedagogical composition & QA (`intelligence/`)
+        - Handwriting kinematics (`handwriting/`)
+        - AI visual planning & providers (`imaging/`)
+        - Deterministic SVG diagrams (`diagrams/`)
+        - Rendering themes & page layout (`rendering/`)
+        - Exporters (`exporters/`)
+        - MCP server & agent skills (`mcp/` / `skills/`)
+        - Documentation & examples
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution interest
+      options:
+        - label: I would be interested in submitting a PR for this feature

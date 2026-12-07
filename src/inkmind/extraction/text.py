@@ -76,7 +76,7 @@ def extract_plain_text(
                 continue
         else:
             cur_lines.append(line)
-            if sum(len(l.split()) for l in cur_lines) >= max_words_per_segment and not line.strip():
+            if sum(len(item.split()) for item in cur_lines) >= max_words_per_segment and not line.strip():
                 flush()
         i += 1
     flush()

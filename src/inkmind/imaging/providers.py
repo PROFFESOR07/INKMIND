@@ -5,7 +5,6 @@ from __future__ import annotations
 import base64
 import io
 import logging
-from pathlib import Path
 
 import httpx
 from PIL import Image, ImageDraw

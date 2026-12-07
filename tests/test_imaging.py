@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import base64
 import io
-import json
 from pathlib import Path
 
 import fitz
@@ -15,7 +14,6 @@ from inkmind.config import InkMindSettings
 from inkmind.exporters import export_notebook
 from inkmind.imaging import (
     GeminiImageProvider,
-    ImageAssetCache,
     ImageGenerationManager,
     LocalDiffusionProvider,
     MockImageProvider,

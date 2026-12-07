@@ -1,7 +1,7 @@
 """Pedagogical intelligence and visual planning modules for InkMind 2.0."""
 
-from inkmind.intelligence.analyse import analyse_content
 from inkmind.intelligence.analogy_engine import suggest_analogy
+from inkmind.intelligence.analyse import analyse_content
 from inkmind.intelligence.concept_mapper import (
     build_chapter_outline_summary,
     build_concept_hierarchy,

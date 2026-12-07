@@ -10,7 +10,6 @@ from inkmind.schemas.visual import (
     ContentDensity,
     HandwritingStyle,
     PageFlowMode,
-    PageOrientation,
 )
 
 

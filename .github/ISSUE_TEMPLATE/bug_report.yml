@@ -1,0 +1,77 @@
+name: Bug Report
+description: Report a crash, extraction failure, MCP protocol error, or export regression in InkMind
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please check existing issues first and never paste API keys or private tokens.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the unexpected behavior.
+      placeholder: Running `inkmind build ...` failed during PDF export with...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal command, Python snippet, or MCP tool input that reproduces the bug.
+      placeholder: |
+        1. Command: `inkmind build examples/sample_input.md --theme academic_sketchbook`
+        2. Output/traceback: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Traceback or validation output
+      render: text
+    validations:
+      required: false
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS
+        - Linux (Ubuntu / Debian / etc.)
+        - Windows
+        - WSL2 / Container
+    validations:
+      required: true
+
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version
+      placeholder: e.g. 3.12.4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: integration
+    attributes:
+      label: Entrypoint / Client
+      options:
+        - CLI (`inkmind`)
+        - Python API
+        - MCP Server (`inkmind-mcp`) — Claude Code / Codex / Antigravity / Cursor
+        - Other
+    validations:
+      required: true

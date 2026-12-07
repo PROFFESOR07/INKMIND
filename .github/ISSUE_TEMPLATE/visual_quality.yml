@@ -1,0 +1,65 @@
+name: Visual & Layout Quality Feedback
+description: Report page overflow, overlapping handwriting labels, blank trailing pages, KaTeX clipping, or contrast issues
+title: "[Visual]: "
+labels: ["visual-quality", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Screenshots or cropped page PNGs help us fix typography, SVG bounds, and page breaks dramatically faster.
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options:
+        - academic_sketchbook
+        - colourful_whiteboard
+        - engineering_journal
+        - illustrated_science_notebook
+        - personal_study_journal
+        - custom
+    validations:
+      required: true
+
+  - type: dropdown
+    id: density
+    attributes:
+      label: Density & Flow Mode
+      options:
+        - compact + continuous
+        - compact + topic_aligned
+        - descriptive + continuous
+        - descriptive + topic_aligned
+        - revision + continuous
+    validations:
+      required: true
+
+  - type: dropdown
+    id: export_format
+    attributes:
+      label: Export format where the issue appears
+      options:
+        - PDF
+        - PNG
+        - SVG
+        - HTML
+        - Multiple formats
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What looks wrong visually?
+      description: Describe overlap, cramped margins, clipped equations, blank gaps, or blurry assets.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / sample snippet
+      description: Drag and drop a PNG screenshot of the affected page here, plus any reproduction notes.
+    validations:
+      required: true

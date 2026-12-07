@@ -1,16 +1,9 @@
 # InkMind Roadmap
 
-## Implemented in v0.1.0
-- Portable Agent Skill (`SKILL.md` + 8 `references/` guides).
-- FastMCP / MCPServer v2-compatible server exposing all 8 tools (`extract_document`, `analyse_content`, `generate_notes`, `generate_diagram`, `render_notes`, `export_notes`, `create_notebook`, `validate_notebook`).
-- Multi-format extraction: PDF (PyMuPDF + table/image/scan detection + optional Tesseract OCR), PPTX (including speaker notes), DOCX, Markdown, TXT, and public HTTP/HTTPS URLs.
-- Deterministic pedagogical engine + optional model-agnostic adapters (`OpenAICompatibleProvider`, `AnthropicProvider`, `GeminiProvider`).
-- 8 SVG diagram types (`flowchart`, `process`, `concept_map`, `mind_map`, `timeline`, `comparison`, `math_illustration`, `annotated_illustration`).
-- 5 built-in handwritten visual themes + `custom` theme support, bundled OFL fonts, and offline KaTeX math rendering.
-- Multi-format export to PDF, PNG, SVG, HTML, and Markdown with automated quality validation.
+For the complete, maintained public roadmap, see the root [`ROADMAP.md`](../ROADMAP.md).
 
-## Planned Enhancements
-- **v0.2.0 — Spaced Repetition & Flashcard Export:** Export Anki `.apkg` / CSV active-recall decks directly from `MemoryAnchors` and `Concept` definitions.
-- **v0.3.0 — Multi-Document Cross-Lecture Synthesis:** Dedicated cross-lecture contradiction detection and automatic prerequisite bridge chapters when combining 5+ decks.
-- **v0.4.0 — Vision-Assisted Diagram Extraction:** Optional vision captioning hook for scanned whiteboard photos and embedded PDF charts.
-- **v0.5.0 — Interactive Canvas Annotations:** Bidirectional SVG margin annotation editing inside the interactive HTML viewer.
+## Version History Summary
+
+- **`v0.1.0`:** Initial 4-layer architecture (portable `SKILL.md`, 14-tool MCP server, extraction, structured pedagogy composition, Playwright PDF/PNG/SVG/HTML/Markdown export).
+- **`v0.2.0` (Current):** InkMind 2.0 three-engine visual architecture — local handwriting kinematics (`fontTools` SVG paths + baseline jitter + pluggable `HttpSynthesisBackend`), AI visual planning + multi-provider adapters (`openai`, `gemini`, `local_sd`, `local_flux`, `pregenerated`, safe `none` default), `continuous` blank-space-minimizing page flow, 6 authentic notebook themes, layered SVG output, 15 MCP tools (`parse_skill_command`), slash-command router (`/inkmind`, `/inkmind-pdf`, `/inkmind-illustrated`, `/inkmind-compact`, `/inkmind-diagrams`, `/inkmind-revision`, `/inkmind-restyle`, `/inkmind-help`), and cross-discipline showcase packs.
+- **`v0.2.x` & `v0.3.0`:** See [`ROADMAP.md`](../ROADMAP.md) for current engineering priorities, planned neural synthesis adapters, diagram layout upgrades, and flashcard export goals.

@@ -49,7 +49,7 @@ def run_generate_notes(
     lvl = LearnerLevel(learner_level.lower()) if learner_level else None
     effective_mode_str = (desired_depth or note_mode or "comprehensive").lower()
     mode = NoteMode(effective_mode_str) if effective_mode_str in {m.value for m in NoteMode} else NoteMode.COMPREHENSIVE
-    if desired_depth and desired_depth.lower() in {l.value for l in LearnerLevel} and lvl is None:
+    if desired_depth and desired_depth.lower() in {lvl_item.value for lvl_item in LearnerLevel} and lvl is None:
         lvl = LearnerLevel(desired_depth.lower())
 
     theme_enum = ThemeName((theme or cfg.default_theme).lower())

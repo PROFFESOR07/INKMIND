@@ -8,7 +8,6 @@ visual planning, and transparent handling when no AI image provider is configure
 
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
@@ -26,8 +25,7 @@ from inkmind.intelligence.note_composer import compose_notes
 from inkmind.intelligence.quality import validate_notebook
 from inkmind.intelligence.visual_planner import create_visual_plan_for_notebook
 from inkmind.rendering.engine import render_notebook
-from inkmind.schemas.notebook import Notebook, PageLayout, PageSize, ThemeName
-from inkmind.schemas.visual import ContentDensity
+from inkmind.schemas.notebook import Notebook, PageLayout, PageSize
 
 
 def build_compact_academic_notebook() -> Notebook:

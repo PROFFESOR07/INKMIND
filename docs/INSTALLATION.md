@@ -10,7 +10,7 @@
 ## 1. Install InkMind from Source
 
 ```bash
-git clone <your-inkmind-repo-url> inkmind
+git clone https://github.com/PROFFESOR07/INKMIND.git inkmind
 cd inkmind
 
 # Create virtual environment and install package + dev tools
@@ -49,9 +49,9 @@ pytest
 
 ## 3. Installing the Portable Agent Skill & Backslash Commands (`/inkmind*`)
 
-InkMind includes both one unified `/inkmind <keywords/flags> <topic or files>` skill and preset slash-command skills (`/inkmind-pdf`, `/inkmind-illustrated`, `/inkmind-compact`, `/inkmind-revision`, `/inkmind-diagrams`, `/inkmind-restyle`) inside `skills/`.
+InkMind includes one unified `/inkmind <keywords/flags> <topic or files>` skill plus 7 companion slash-command skills (`/inkmind-help`, `/inkmind-pdf`, `/inkmind-illustrated`, `/inkmind-compact`, `/inkmind-revision`, `/inkmind-diagrams`, `/inkmind-restyle`) inside `skills/`.
 
-Install all 7 slash-command skills with one command:
+Install all 8 slash-command skills with one command:
 
 ```bash
 inkmind install-skills --targets workspace_agents antigravity_global
