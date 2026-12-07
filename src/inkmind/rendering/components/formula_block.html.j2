@@ -1,0 +1,17 @@
+{% set f = payload.formula %}
+<div class="formula-card searchable-block">
+  <div class="formula-title">{{ f.name or ("Formula — " ~ payload.concept_name) }}</div>
+  <div class="formula-display">
+    <span class="math-expr" data-latex="{{ f.latex | e }}">{{ f.plain_text or f.latex }}</span>
+  </div>
+  {% if f.variables %}
+    <div class="formula-vars">
+      {% for sym, meaning in f.variables.items() %}
+        <span class="formula-var-chip"><strong>{{ sym }}</strong>: {{ meaning }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if f.derivation_note %}
+    <div style="margin-top: 3px; font-size: 11px; color: var(--ink-muted);">{{ f.derivation_note }}</div>
+  {% endif %}
+</div>

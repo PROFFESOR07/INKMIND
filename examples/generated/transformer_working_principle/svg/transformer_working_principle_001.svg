@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123" role="img" aria-label="Transformer Working Principle Page 1">
+  <g id="layer-background">
+    <rect x="0" y="0" width="794" height="1123" fill="#F8FAFC"/>
+    <line x1="0" y1="0" x2="0" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="20" y1="0" x2="20" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="40" y1="0" x2="40" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="60" y1="0" x2="60" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="80" y1="0" x2="80" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="100" y1="0" x2="100" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="120" y1="0" x2="120" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="140" y1="0" x2="140" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="160" y1="0" x2="160" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="180" y1="0" x2="180" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="200" y1="0" x2="200" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="220" y1="0" x2="220" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="240" y1="0" x2="240" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="260" y1="0" x2="260" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="280" y1="0" x2="280" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="300" y1="0" x2="300" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="320" y1="0" x2="320" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="340" y1="0" x2="340" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="360" y1="0" x2="360" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="380" y1="0" x2="380" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="400" y1="0" x2="400" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="420" y1="0" x2="420" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="440" y1="0" x2="440" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="460" y1="0" x2="460" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="480" y1="0" x2="480" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="500" y1="0" x2="500" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="520" y1="0" x2="520" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="540" y1="0" x2="540" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="560" y1="0" x2="560" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="580" y1="0" x2="580" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="600" y1="0" x2="600" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="620" y1="0" x2="620" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="640" y1="0" x2="640" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="660" y1="0" x2="660" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="680" y1="0" x2="680" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="700" y1="0" x2="700" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="720" y1="0" x2="720" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="740" y1="0" x2="740" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="760" y1="0" x2="760" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="780" y1="0" x2="780" y2="1123" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="0" x2="794" y2="0" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="20" x2="794" y2="20" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="40" x2="794" y2="40" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="60" x2="794" y2="60" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="80" x2="794" y2="80" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="100" x2="794" y2="100" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="120" x2="794" y2="120" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="140" x2="794" y2="140" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="160" x2="794" y2="160" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="180" x2="794" y2="180" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="200" x2="794" y2="200" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="220" x2="794" y2="220" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="240" x2="794" y2="240" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="260" x2="794" y2="260" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="280" x2="794" y2="280" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="300" x2="794" y2="300" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="320" x2="794" y2="320" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="340" x2="794" y2="340" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="360" x2="794" y2="360" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="380" x2="794" y2="380" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="400" x2="794" y2="400" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="420" x2="794" y2="420" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="440" x2="794" y2="440" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="460" x2="794" y2="460" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="480" x2="794" y2="480" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="500" x2="794" y2="500" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="520" x2="794" y2="520" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="540" x2="794" y2="540" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="560" x2="794" y2="560" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="580" x2="794" y2="580" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="600" x2="794" y2="600" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="620" x2="794" y2="620" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="640" x2="794" y2="640" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="660" x2="794" y2="660" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="680" x2="794" y2="680" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="700" x2="794" y2="700" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="720" x2="794" y2="720" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="740" x2="794" y2="740" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="760" x2="794" y2="760" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="780" x2="794" y2="780" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="800" x2="794" y2="800" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="820" x2="794" y2="820" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="840" x2="794" y2="840" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="860" x2="794" y2="860" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="880" x2="794" y2="880" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="900" x2="794" y2="900" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="920" x2="794" y2="920" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="940" x2="794" y2="940" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="960" x2="794" y2="960" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="980" x2="794" y2="980" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1000" x2="794" y2="1000" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1020" x2="794" y2="1020" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1040" x2="794" y2="1040" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1060" x2="794" y2="1060" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1080" x2="794" y2="1080" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1100" x2="794" y2="1100" stroke="#DBEAFE" stroke-width="0.6"/>
+    <line x1="0" y1="1120" x2="794" y2="1120" stroke="#DBEAFE" stroke-width="0.6"/>
+  </g>
+  <g id="layer-images">
+  </g>
+  <g id="layer-diagrams">
+  </g>
+  <g id="layer-annotations">
+    <line x1="57" y1="56" x2="745" y2="56" stroke="#DBEAFE" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="57" y1="1066" x2="745" y2="1066" stroke="#DBEAFE" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="57" y1="186.9" x2="745" y2="186.9" stroke="#0F172A" stroke-width="1.8"/>
+    <rect x="57" y="196.88" width="3.5" height="28" fill="#0369A1"/>
+    <path d="M 57,257.9 Q 192.0,259.9 345.0,256.9" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+    <line x1="57.0" y1="269.9" x2="57.0" y2="456.4" stroke="#0369A1" stroke-width="2.4" stroke-dasharray="5 3"/>
+    <rect x="57.0" y="468.4" width="338.0" height="74.0" rx="8.0" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+    <rect x="407.0" y="468.4" width="338.0" height="104.0" rx="9.0" fill="#FFFBEB" stroke="none"/><path d="M 416.0,467.5 Q 576.0,468.6 736.0,468.2 Q 745.0,468.4 744.5,477.4 L 744.2,563.4 Q 745.0,572.4 736.0,572.6 Q 576.0,572.2 416.0,571.9 Q 407.0,572.4 407.3,563.4 L 406.9,477.4 Q 407.0,468.4 416.0,467.5 Z" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="57" y1="580.38" x2="57" y2="631.38" stroke="#DBEAFE" stroke-width="2.2"/>
+  </g>
+  <g id="layer-text">
+    <text x="57" y="49" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#334155">InkMind • Transformer Working Principle</text>
+    <text x="745" y="49" text-anchor="end" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#334155">Mutual Induction &amp; Windings</text>
+    <text x="57" y="1080" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#334155">Engineering Journal • Compact</text>
+    <text x="745" y="1080" text-anchor="end" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#334155">Page 1 of 3</text>
+    <text x="57" y="81.0" font-family="'JetBrains Mono', 'JetBrains Mono', monospace" font-size="10" fill="#0369A1">ELECTRICAL ENGINEERING • INTERMEDIATE • COMPACT</text>
+    <svg x="57" y="83.0" width="433.1" height="47.9" viewBox="0 0 433.1 47.9">
+  <path d="M490 491 401 493Q366 493 320 486Q318 447 312 385Q291 165 291.0 99.5Q291 34 293 7L199 0L230 494L17 506Q9 506 4.5 519.0Q0 532 0.0 543.0Q0 554 9.0 567.0Q18 580 30 580Q103 577 177 570Q314 558 410 558L472 560Q545 562 617 576Q633 573 637 526Q638 516 638 510Q572 491 490 491Z" transform="translate(7.01,30.60) rotate(0.43) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M518 365Q476 395 410 395Q348 395 295 372Q195 330 158 264Q142 234 142 200Q142 194 142.0 166.5Q142 139 152.0 92.5Q162 46 162 -2Q141 -3 128.0 -7.0Q115 -11 106.0 -11.0Q97 -11 90.5 -3.0Q84 5 76 28Q75 34 72.0 62.0Q69 90 64.5 130.0Q60 170 54.5 217.5Q49 265 44 311Q33 411 27 458Q27 482 62 482Q83 482 95.0 464.5Q107 447 114.0 424.5Q121 402 123.5 380.0Q126 358 128 349Q260 467 456 467Q478 467 502 466Q508 467 517.0 467.0Q526 467 535 455Q546 441 546 421Q546 371 518 365Z" transform="translate(23.46,30.67) rotate(-0.57) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M420 166Q345 48 220 20Q191 14 167.5 14.0Q144 14 128.5 14.5Q113 15 94.0 19.0Q75 23 59 32Q22 53 22 91Q18 109 18.0 131.5Q18 154 28.0 191.0Q38 228 64.5 271.0Q91 314 129 350Q208 426 300 448Q327 454 349.5 454.0Q372 454 390 451Q448 451 468 372Q481 322 483.5 232.5Q486 143 488.5 94.5Q491 46 501 6H442Q438 33 436.0 54.0Q434 75 432 93Q427 135 420 166ZM416 321Q416 379 359 379Q352 380 345 380Q272 380 191 310Q153 278 126 238Q86 181 86 136Q86 77 154 66Q244 68 326 148Q361 183 384 224Q416 279 416 321Z" transform="translate(37.99,30.46) rotate(0.56) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M417 219Q417 338 404 394Q412 409 380 409Q346 409 292.0 392.0Q238 375 204 358Q123 319 114 282V10H47Q34 44 34 201Q34 341 39.5 407.0Q45 473 48 482Q74 499 90 499Q115 499 115 440Q115 417 112.5 395.5Q110 374 110 366Q272 485 361 485Q462 485 476 322Q482 265 482 164L481 85Q481 41 483 0Q473 -6 467 -6Q464 -5 454.0 -3.0Q444 -1 428 0Q418 40 417.0 81.5Q416 123 416 158Z" transform="translate(51.12,30.87) rotate(0.27) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M369 258Q479 258 479 202Q479 160 418 104Q327 21 173 -29Q166 -29 157.5 -15.0Q149 -1 144.5 6.5Q140 14 138 16Q253 54 327 108Q377 144 377.0 167.0Q377 190 318.0 190.0Q259 190 145 162Q93 164 55 199Q22 230 22.0 261.5Q22 293 40.0 319.5Q58 346 88.0 369.0Q118 392 158 411Q256 458 361 458Q392 458 421 452Q445 452 449.0 431.0Q453 410 453 362Q394 389 320 389Q228 389 168 352Q106 316 104 258Q104 230 145 230L218 238Q312 258 369 258Z" transform="translate(63.90,30.29) rotate(-0.25) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M601 334Q606 334 606.0 307.0Q606 280 608 270L265 228L283 6L202 10Q202 100 182 216L52 166Q39 166 30 181Q14 207 14 228L166 282Q146 454 146.0 561.5Q146 669 164.0 729.0Q182 789 216.5 809.5Q251 830 290.0 830.0Q329 830 369.5 813.0Q410 796 447.0 770.0Q484 744 510.0 711.5Q536 679 536 648Q536 624 531 614Q491 670 434 714Q366 766 306 766Q249 766 230 685Q221 643 221.0 566.5Q221 490 225.0 426.5Q229 363 249 299Q311 299 388 310Q536 333 601 334Z" transform="translate(77.21,30.23) rotate(-0.87) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M52 190Q52 308 154 380Q235 437 349 449Q355 449 377.0 449.0Q399 449 436 436Q518 408 548 337Q560 309 560.0 289.5Q560 270 559 262Q559 137 464 65Q376 -1 244 -1Q149 -1 100.5 43.0Q52 87 52 190ZM121 166Q121 104 154 82Q179 66 238.0 66.0Q297 66 342.0 75.0Q387 84 422 106Q497 154 497 255Q497 315 465 353Q430 394 373 394Q334 387 294.5 379.0Q255 371 220 348Q144 299 121 166Z" transform="translate(92.21,30.80) rotate(0.06) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M518 365Q476 395 410 395Q348 395 295 372Q195 330 158 264Q142 234 142 200Q142 194 142.0 166.5Q142 139 152.0 92.5Q162 46 162 -2Q141 -3 128.0 -7.0Q115 -11 106.0 -11.0Q97 -11 90.5 -3.0Q84 5 76 28Q75 34 72.0 62.0Q69 90 64.5 130.0Q60 170 54.5 217.5Q49 265 44 311Q33 411 27 458Q27 482 62 482Q83 482 95.0 464.5Q107 447 114.0 424.5Q121 402 123.5 380.0Q126 358 128 349Q260 467 456 467Q478 467 502 466Q508 467 517.0 467.0Q526 467 535 455Q546 441 546 421Q546 371 518 365Z" transform="translate(106.61,30.53) rotate(-0.02) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M110 16Q69 -1 55.5 -1.0Q42 -1 37.0 2.0Q32 5 26 16Q26 49 28.5 99.0Q31 149 33.0 206.0Q35 263 35.0 321.0Q35 379 29 427Q29 459 72 459Q82 459 87.5 423.0Q93 387 95.5 367.0Q98 347 100 338Q126 385 203 412Q244 425 280.0 425.0Q316 425 343.5 416.5Q371 408 390.5 385.5Q410 363 410 326Q436 375 527 414Q610 451 676 451Q771 451 769 379L790 7Q790 2 761 0Q705 -4 705 10Q704 30 704 50L709 211Q709 324 687 390Q621 385 585.5 368.5Q550 352 523.0 327.5Q496 303 475 262Q428 170 428 18Q422 -3 389 -3Q367 -3 353.0 4.5Q339 12 342 18Q361 124 361 183Q361 230 351.5 272.5Q342 315 328 370Q184 370 134 255Q112 204 109.5 159.5Q107 115 107.0 83.5Q107 52 110 16Z" transform="translate(120.78,30.73) rotate(0.60) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M231 70Q319 70 496 150Q507 150 514.0 142.5Q521 135 521 125Q481 57 368.0 19.0Q255 -19 157 6Q46 35 22 131Q20 150 20.0 182.0Q20 214 36.5 266.5Q53 319 93.0 366.0Q133 413 187.0 440.0Q241 467 302 467Q360 467 432 427Q466 408 486.0 384.0Q506 360 506 335Q506 328 505 321Q503 260 446 244Q421 237 388 237L244 243Q172 243 134 212Q112 195 103 161Q128 70 231 70ZM207 375Q138 343 138 308Q218 301 258 301Q369 301 408 320Q432 330 432 345Q432 363 409.5 379.0Q387 395 363.0 402.0Q339 409 323.0 409.0Q307 409 271.0 398.5Q235 388 207 375Z" transform="translate(140.96,31.08) rotate(-0.38) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M518 365Q476 395 410 395Q348 395 295 372Q195 330 158 264Q142 234 142 200Q142 194 142.0 166.5Q142 139 152.0 92.5Q162 46 162 -2Q141 -3 128.0 -7.0Q115 -11 106.0 -11.0Q97 -11 90.5 -3.0Q84 5 76 28Q75 34 72.0 62.0Q69 90 64.5 130.0Q60 170 54.5 217.5Q49 265 44 311Q33 411 27 458Q27 482 62 482Q83 482 95.0 464.5Q107 447 114.0 424.5Q121 402 123.5 380.0Q126 358 128 349Q260 467 456 467Q478 467 502 466Q508 467 517.0 467.0Q526 467 535 455Q546 441 546 421Q546 371 518 365Z" transform="translate(155.12,30.28) rotate(-1.07) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M763 166Q813 328 879 758Q942 758 945 719Q946 707 946.5 702.0Q947 697 943.0 667.5Q939 638 931.5 585.0Q924 532 913.0 462.0Q902 392 888 316Q854 137 818 14Q782 -11 762 6Q753 15 746.0 30.5Q739 46 730 66Q717 83 682.0 156.0Q647 229 625.5 272.0Q604 315 584 352Q538 435 507 449Q471 393 379 142Q363 98 350.0 60.5Q337 23 328 0L266 3L16 581Q14 586 14.0 591.0Q14 596 17.5 601.0Q21 606 30 610Q47 616 64.0 616.0Q81 616 88.5 609.5Q96 603 100.5 593.0Q105 583 108.0 571.0Q111 559 119.5 540.0Q128 521 144.5 484.0Q161 447 180.0 406.0Q199 365 218.0 324.5Q237 284 254 250Q290 175 299 166Q415 452 442.0 505.5Q469 559 476 571Q487 588 493 588Q536 588 638 396Q666 345 690 298Q749 184 763 166Z" transform="translate(180.05,31.07) rotate(-0.06) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M52 190Q52 308 154 380Q235 437 349 449Q355 449 377.0 449.0Q399 449 436 436Q518 408 548 337Q560 309 560.0 289.5Q560 270 559 262Q559 137 464 65Q376 -1 244 -1Q149 -1 100.5 43.0Q52 87 52 190ZM121 166Q121 104 154 82Q179 66 238.0 66.0Q297 66 342.0 75.0Q387 84 422 106Q497 154 497 255Q497 315 465 353Q430 394 373 394Q334 387 294.5 379.0Q255 371 220 348Q144 299 121 166Z" transform="translate(204.71,30.98) rotate(-0.49) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M518 365Q476 395 410 395Q348 395 295 372Q195 330 158 264Q142 234 142 200Q142 194 142.0 166.5Q142 139 152.0 92.5Q162 46 162 -2Q141 -3 128.0 -7.0Q115 -11 106.0 -11.0Q97 -11 90.5 -3.0Q84 5 76 28Q75 34 72.0 62.0Q69 90 64.5 130.0Q60 170 54.5 217.5Q49 265 44 311Q33 411 27 458Q27 482 62 482Q83 482 95.0 464.5Q107 447 114.0 424.5Q121 402 123.5 380.0Q126 358 128 349Q260 467 456 467Q478 467 502 466Q508 467 517.0 467.0Q526 467 535 455Q546 441 546 421Q546 371 518 365Z" transform="translate(218.66,30.61) rotate(-1.03) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M126 182 131 95Q131 15 93 -2Q85 -5 74.0 -5.0Q63 -5 48 0L49 374Q49 455 39.5 536.5Q30 618 30 699Q30 731 64 731H72Q79 731 81 730Q96 668 101 580Q112 385 121 318Q138 327 197.0 369.0Q256 411 292.0 436.5Q328 462 360 484Q435 533 454 533Q470 533 479 514Q429 451 318 374Q273 343 228.5 312.5Q184 282 147 249Q214 231 274.0 211.5Q334 192 390 176Q519 138 612 133Q612 106 607 98Q598 84 570 82H562Q501 99 400 120Q201 161 126 182Z" transform="translate(233.43,30.94) rotate(0.27) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M117 470Q130 283 139 37Q133 6 91 6Q80 6 68.5 10.5Q57 15 54 23V470ZM24 606Q24 641 65 641Q92 641 109 629Q112 618 112.0 607.5Q112 597 104 587Q96 577 80.0 577.0Q64 577 48.0 584.5Q32 592 24 606Z" transform="translate(249.61,30.35) rotate(-0.41) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M417 219Q417 338 404 394Q412 409 380 409Q346 409 292.0 392.0Q238 375 204 358Q123 319 114 282V10H47Q34 44 34 201Q34 341 39.5 407.0Q45 473 48 482Q74 499 90 499Q115 499 115 440Q115 417 112.5 395.5Q110 374 110 366Q272 485 361 485Q462 485 476 322Q482 265 482 164L481 85Q481 41 483 0Q473 -6 467 -6Q464 -5 454.0 -3.0Q444 -1 428 0Q418 40 417.0 81.5Q416 123 416 158Z" transform="translate(253.36,30.71) rotate(-0.83) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M316 -428 302 -427Q272 -427 238 -431H200Q140 -431 106 -408Q88 -396 88 -372L318 -361Q424 -358 424 -247Q424 -243 424.0 -233.5Q424 -224 424 -192L429 130Q429 147 428 158Q266 7 116 7Q103 7 90 8Q23 8 23 67Q25 113 50.0 168.5Q75 224 114.5 275.5Q154 327 204 368Q281 431 353 431Q437 431 491 342Q507 104 507.0 4.0Q507 -96 504.0 -160.0Q501 -224 490.5 -277.0Q480 -330 463.0 -361.0Q446 -392 423 -406Q385 -428 316 -428ZM376 358Q364 362 342.5 362.0Q321 362 287.0 344.0Q253 326 222.0 297.5Q191 269 164 234Q98 148 98 97Q98 81 107 73Q114 69 124.5 69.0Q135 69 155.0 72.5Q175 76 209.5 90.5Q244 105 281.0 128.0Q318 151 348 179Q418 243 418 304Q418 341 376 358Z" transform="translate(266.22,30.69) rotate(0.10) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M83 -2 38 0V233Q43 308 46.0 366.0Q49 424 57.0 466.0Q65 508 83.0 536.5Q101 565 137 582Q202 614 376 614Q451 614 503.0 599.5Q555 585 580 572Q637 544 637.0 494.0Q637 444 608.5 403.5Q580 363 534.5 333.5Q489 304 432.0 285.0Q375 266 318 254Q216 234 122 234L118 10Q118 -2 83 -2ZM121 347Q121 297 164 297Q170 297 185.0 297.5Q200 298 237.5 300.5Q275 303 317.0 310.5Q359 318 401.5 330.0Q444 342 478 360Q555 402 555 467Q540 532 436 550Q405 556 380.5 556.0Q356 556 322.5 553.5Q289 551 245.0 538.0Q201 525 171.0 503.0Q141 481 138 452Q137 440 133 424Q121 373 121 347Z" transform="translate(290.28,30.27) rotate(0.37) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M518 365Q476 395 410 395Q348 395 295 372Q195 330 158 264Q142 234 142 200Q142 194 142.0 166.5Q142 139 152.0 92.5Q162 46 162 -2Q141 -3 128.0 -7.0Q115 -11 106.0 -11.0Q97 -11 90.5 -3.0Q84 5 76 28Q75 34 72.0 62.0Q69 90 64.5 130.0Q60 170 54.5 217.5Q49 265 44 311Q33 411 27 458Q27 482 62 482Q83 482 95.0 464.5Q107 447 114.0 424.5Q121 402 123.5 380.0Q126 358 128 349Q260 467 456 467Q478 467 502 466Q508 467 517.0 467.0Q526 467 535 455Q546 441 546 421Q546 371 518 365Z" transform="translate(306.69,30.35) rotate(-0.10) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M117 470Q130 283 139 37Q133 6 91 6Q80 6 68.5 10.5Q57 15 54 23V470ZM24 606Q24 641 65 641Q92 641 109 629Q112 618 112.0 607.5Q112 597 104 587Q96 577 80.0 577.0Q64 577 48.0 584.5Q32 592 24 606Z" transform="translate(321.50,30.50) rotate(-0.51) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M417 219Q417 338 404 394Q412 409 380 409Q346 409 292.0 392.0Q238 375 204 358Q123 319 114 282V10H47Q34 44 34 201Q34 341 39.5 407.0Q45 473 48 482Q74 499 90 499Q115 499 115 440Q115 417 112.5 395.5Q110 374 110 366Q272 485 361 485Q462 485 476 322Q482 265 482 164L481 85Q481 41 483 0Q473 -6 467 -6Q464 -5 454.0 -3.0Q444 -1 428 0Q418 40 417.0 81.5Q416 123 416 158Z" transform="translate(325.26,30.63) rotate(-0.20) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M621 128Q621 123 618.5 112.5Q616 102 591.5 87.5Q567 73 531.5 60.0Q496 47 454.0 36.0Q412 25 372 17Q289 0 254.0 0.0Q219 0 178.5 8.0Q138 16 103 34Q22 76 22 158Q22 164 22.0 182.0Q22 200 37.0 233.5Q52 267 82.0 300.5Q112 334 152 362Q236 422 328 440Q360 447 381.5 447.0Q403 447 417.0 446.5Q431 446 446.0 444.5Q461 443 472 437Q498 424 498 386Q498 362 464 339Q455 333 448 328Q443 351 435.0 367.0Q427 383 400 383Q282 358 197 308Q101 251 101 188Q101 181 102 173Q102 109 151 82Q188 62 246.5 62.0Q305 62 348.0 75.5Q391 89 431.5 105.5Q472 122 511.0 136.0Q550 150 585.5 150.0Q621 150 621 128Z" transform="translate(338.45,30.47) rotate(-0.82) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M117 470Q130 283 139 37Q133 6 91 6Q80 6 68.5 10.5Q57 15 54 23V470ZM24 606Q24 641 65 641Q92 641 109 629Q112 618 112.0 607.5Q112 597 104 587Q96 577 80.0 577.0Q64 577 48.0 584.5Q32 592 24 606Z" transform="translate(355.10,30.77) rotate(0.02) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M123 401Q259 448 358 448Q484 448 526 382Q545 351 545 315Q545 265 513.5 212.0Q482 159 430 116Q309 17 136 -7Q136 -18 136.5 -42.5Q137 -67 137.5 -97.0Q138 -127 138.5 -161.0Q139 -195 140 -226Q143 -303 144.5 -314.0Q146 -325 146 -332Q146 -357 130.0 -369.5Q114 -382 88 -382Q83 -382 78 -382L62 422Q71 435 86.0 434.0Q101 433 110.0 426.0Q119 419 123 401ZM415 366Q382 383 344.5 383.0Q307 383 270 376Q186 360 146 305Q128 279 128 241Q128 237 128 233V60Q334 106 420 188Q470 235 470 285Q470 338 415 366Z" transform="translate(358.86,30.79) rotate(-0.88) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M22 648Q31 660 39.5 671.0Q48 682 64 682Q99 682 118 387Q128 216 128 45Q128 -1 64 -1L56 0Q56 52 53.0 133.0Q50 214 48.5 274.0Q47 334 45.0 388.0Q43 442 41.0 484.5Q39 527 38.5 547.5Q38 568 22 648Z" transform="translate(373.31,31.02) rotate(-0.04) scale(0.02539,-0.02539)" fill="#0F172A"/>
+  <path d="M231 70Q319 70 496 150Q507 150 514.0 142.5Q521 135 521 125Q481 57 368.0 19.0Q255 -19 157 6Q46 35 22 131Q20 150 20.0 182.0Q20 214 36.5 266.5Q53 319 93.0 366.0Q133 413 187.0 440.0Q241 467 302 467Q360 467 432 427Q466 408 486.0 384.0Q506 360 506 335Q506 328 505 321Q503 260 446 244Q421 237 388 237L244 243Q172 243 134 212Q112 195 103 161Q128 70 231 70ZM207 375Q138 343 138 308Q218 301 258 301Q369 301 408 320Q432 330 432 345Q432 363 409.5 379.0Q387 395 363.0 402.0Q339 409 323.0 409.0Q307 409 271.0 398.5Q235 388 207 375Z" transform="translate(377.31,31.01) rotate(-0.81) scale(0.02539,-0.02539)" fill="#0F172A"/>
+</svg>
+    <text x="65" y="136.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#334155">• Explain how an alternating magnetic flux transfers electrical energy without physical contact</text>
+    <text x="65" y="152.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#334155">• Calculate primary/secondary voltages and currents from the turns ratio N₁/N₂.</text>
+    <text x="65" y="168.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#334155">• Distinguish ideal transformer equations from practical core and copper losses.</text>
+    <text x="69" y="217.88" font-family="'Architects Daughter', 'Caveat', cursive, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Chapter 1: Electromagnetic Induction &amp; Core Physics</text>
+    <text x="57" y="252.88" font-family="'Architects Daughter', 'Caveat', cursive, sans-serif" font-size="19" font-weight="700" fill="#0369A1">Mutual Induction &amp; Windings</text>
+    <text x="67.0" y="285.9" font-family="'Architects Daughter', 'Caveat', cursive, sans-serif" font-size="18" font-weight="700" fill="#0369A1">Mutual Electromagnetic Induction</text>
+    <text x="67.0" y="303.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Definition: The generation of an electromotive force (EMF) in a secondary coil caused by a</text>
+    <text x="67.0" y="319.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" font-weight="700" fill="#0F172A">time-varying magnetic flux created by current in a nearby primary coil.</text>
+    <text x="67.0" y="335.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">An AC voltage across the primary winding drives alternating current, producing a changing</text>
+    <text x="67.0" y="351.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">magnetic flux Φ(t) guided by a high-permeability laminated iron core through the secondary</text>
+    <text x="67.0" y="367.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">winding. High-voltage transmission minimizes I²R line heat losses over long distances, while</text>
+    <text x="67.0" y="383.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">homes need safe low voltages—transformers convert between voltage levels efficiently. Because</text>
+    <text x="67.0" y="399.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">Φ(t) oscillates continuously under AC, Faraday&#x27;s law induces EMF proportional to the number of</text>
+    <text x="67.0" y="415.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">turns in each coil. Pure DC produces constant flux (dΦ/dt = 0), so no steady voltage</text>
+    <text x="67.0" y="431.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#0F172A">transforms. When used: AC power grids, chargers, isolation circuits, and impedance matching.</text>
+    <text x="67.0" y="485.4" font-family="'JetBrains Mono', 'JetBrains Mono', monospace" font-size="10" fill="#0369A1">FARADAY&#x27;S INDUCED EMF LAW</text>
+    <text x="226.0" y="508.4" text-anchor="middle" font-family="'JetBrains Mono', 'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#0F172A">e = -N (dΦ / dt)</text>
+    <text x="67.0" y="530.4" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#334155">e: Induced EMF (Volts) | N: Number of coil tur</text>
+    <text x="417.0" y="487.4" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#0F172A">Analogy: Two coupled bicycle gears linked by a</text>
+    <text x="417.0" y="502.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#0F172A">shared chain of magnetic flux — Primary</text>
+    <text x="417.0" y="518.4" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#0F172A">winding turns correspond to driving gear</text>
+    <text x="417.0" y="533.9" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#0F172A">teeth; secondary turns correspond to driven</text>
+    <text x="417.0" y="549.4" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#334155">Limit: Unlike mechanical chains, magnetic coup</text>
+    <text x="67" y="596.4" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#0F172A">→ Turns Ratio (enables): Sharing the same core flux dΦ/dt makes induced voltage proportional to</text>
+    <text x="67" y="612.4" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#0F172A">★ Changing flux links the coils—no AC change means no transformation.</text>
+  </g>
+</svg>

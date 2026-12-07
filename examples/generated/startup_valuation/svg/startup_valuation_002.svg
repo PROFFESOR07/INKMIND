@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123" role="img" aria-label="Startup Valuation &amp; Cap Tables Page 2">
+  <g id="layer-background">
+    <rect x="0" y="0" width="794" height="1123" fill="#FFFFFF"/>
+  </g>
+  <g id="layer-images">
+  </g>
+  <g id="layer-diagrams">
+    <svg x="88.1" y="417.5" width="625.9" height="280.0" viewBox="0 0 760 340">
+  <defs>
+    <marker id="ink-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="338" rx="12" fill="#FCFBF7" stroke="#E6E1D6" stroke-width="1.5"/>
+  <text x="24" y="34" font-family="'Caveat', 'Patrick Hand', cursive, sans-serif" font-size="22" font-weight="700" fill="#1E293B">Pre-Money to Post-Money Ownership Split</text>
+  <line x1="24" y1="44" x2="736" y2="44" stroke="#E6E1D6" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="180" y="88" text-anchor="middle" font-family="'Caveat', 'Patrick Hand', cursive, sans-serif" font-size="18" font-weight="700" fill="#1E293B">Before Seed Round (Pre-Money)</text>
+  <rect x="70" y="106" width="220" height="72" rx="10" fill="#2563EB" opacity="0.18" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="180" y="138" text-anchor="middle" font-family="'Patrick Hand', 'Inter', sans-serif" font-size="15" font-weight="700" fill="#1E293B">Founders: 100%</text>
+  <text x="180" y="159" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#475569">1.0M shares • $4M Pre-Money</text>
+  <path d="M 304,142 L 386,142" stroke="#15803D" stroke-width="2.8" marker-end="url(#green-arrow)"/>
+  <rect x="304" y="96" width="84" height="36" rx="8" fill="#FEF08A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="346" y="119" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#1E293B">+$1M Cash</text>
+  <text x="555" y="88" text-anchor="middle" font-family="'Caveat', 'Patrick Hand', cursive, sans-serif" font-size="18" font-weight="700" fill="#1E293B">After Round ($5M Post-Money)</text>
+  <rect x="402" y="106" width="220" height="72" rx="8" fill="#2563EB" opacity="0.18" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="512" y="138" text-anchor="middle" font-family="'Patrick Hand', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#1E293B">Founders: 80%</text>
+  <text x="512" y="159" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#475569">1.0M shares • Value still $4M</text>
+  <rect x="626" y="106" width="90" height="72" rx="8" fill="#15803D" opacity="0.22" stroke="#15803D" stroke-width="2.2"/>
+  <text x="671" y="138" text-anchor="middle" font-family="'Patrick Hand', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#1E293B">Investor</text>
+  <text x="671" y="159" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#475569">20% ($1M)</text>
+  <rect x="70.0" y="216.0" width="638.0" height="84.0" rx="10.0" fill="#FFFFFF" stroke="none"/><path d="M 80.0,215.4 Q 389.0,215.2 698.0,216.9 Q 708.0,216.0 708.5,226.0 L 707.4,290.0 Q 708.0,300.0 698.0,299.2 Q 389.0,300.9 80.0,300.5 Q 70.0,300.0 69.2,290.0 L 70.9,226.0 Q 70.0,216.0 80.0,215.4 Z" fill="none" stroke="#E6E1D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="92" y="246" font-family="'Caveat', 'Patrick Hand', cursive, sans-serif" font-size="17" font-weight="700" fill="#2563EB">Key Insight: Dilution shrinks percentage, not necessarily dollar value</text>
+  <text x="92" y="272" font-family="'Patrick Hand', 'Inter', sans-serif" font-size="13" fill="#1E293B">Post-Money = Pre-Money + Investment  ⇒  Investor Share = Investment / Post-Money = $1M / $5M = 20%</text>
+</svg>
+  </g>
+  <g id="layer-annotations">
+    <line x1="57" y1="56" x2="745" y2="56" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="57" y1="1066" x2="745" y2="1066" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="57.0" y="69.0" width="338.0" height="104.0" rx="9.0" fill="#FFFBEB" stroke="none"/><path d="M 66.0,69.2 Q 226.0,69.6 386.0,69.3 Q 395.0,69.0 394.3,78.0 L 395.2,164.0 Q 395.0,173.0 386.0,173.6 Q 226.0,173.3 66.0,172.3 Q 57.0,173.0 57.6,164.0 L 57.3,78.0 Q 57.0,69.0 66.0,69.2 Z" fill="none" stroke="#374151" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="407.0" y="69.0" width="338.0" height="148.0" rx="8.0" fill="#FFFFFF" stroke="none"/><path d="M 415.0,69.2 Q 576.0,68.4 737.0,68.2 Q 745.0,69.0 744.6,77.0 L 745.2,209.0 Q 745.0,217.0 737.0,216.4 Q 576.0,216.2 415.0,216.6 Q 407.0,217.0 406.4,209.0 L 406.2,77.0 Q 407.0,69.0 415.0,69.2 Z" fill="none" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="57" y1="225.0" x2="57" y2="259.5" stroke="#E2E8F0" stroke-width="2.2"/>
+    <rect x="57.0" y="267.5" width="688.0" height="142.0" rx="7.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="57.0" y="723.5" width="688.0" height="42.0" rx="7.0" fill="#FDE68A" stroke="none"/><path d="M 64.0,724.0 Q 401.0,723.4 738.0,723.1 Q 745.0,723.5 745.7,730.5 L 745.5,758.5 Q 745.0,765.5 738.0,765.4 Q 401.0,765.1 64.0,766.2 Q 57.0,765.5 56.9,758.5 L 56.6,730.5 Q 57.0,723.5 64.0,724.0 Z" fill="none" stroke="#374151" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer-text">
+    <text x="57" y="49" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#374151">InkMind • Startup Valuation &amp; Cap Tables</text>
+    <text x="745" y="49" text-anchor="end" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#374151">Equity Dilution &amp; Cap Table Walkthrough</text>
+    <text x="57" y="1080" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#374151">Colourful Whiteboard • Compact</text>
+    <text x="745" y="1080" text-anchor="end" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#374151">Page 2 of 3</text>
+    <text x="67.0" y="88.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">Analogy: Baking a bigger pizza rather than</text>
+    <text x="67.0" y="103.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">cutting away your existing slices — Your</text>
+    <text x="67.0" y="119.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">original 4M-dollar pizza gets $1M of fresh</text>
+    <text x="67.0" y="134.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">dough added on the side to form a $5M pizza.</text>
+    <text x="67.0" y="150.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#374151">Limit: Preferred shares often include 1x liqui</text>
+    <text x="417.0" y="89.0" font-family="'Kalam', 'Caveat', cursive, sans-serif" font-size="15.5" font-weight="700" fill="#0284C7">Example: Seed Round Cap Table Calculation</text>
+    <text x="417.0" y="105.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">Two co-founders own 1,000,000 shares total</text>
+    <text x="417.0" y="120.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">(500,000 each) and raise $1,000,000 at a</text>
+    <text x="417.0" y="136.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">$4,000,000 pre-money valuation.</text>
+    <text x="417.0" y="151.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">1. Post-money valuation = $4,000,000 + $1,000,</text>
+    <text x="417.0" y="167.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">2. Price per share (PPS) = $4,000,000 / 1,000,</text>
+    <text x="417.0" y="182.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">3. New investor shares issued = $1,000,000 / $</text>
+    <text x="417.0" y="198.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#0284C7">⇒ Each founder&#x27;s stake drops from 50% to 40%,</text>
+    <text x="67" y="241.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#111827">★ Good dilution trades a smaller percentage for faster growth of total pie value.</text>
+    <text x="67" y="285.5" font-family="'Kalam', 'Caveat', cursive, sans-serif" font-size="15.5" font-weight="700" fill="#DC2626">Post-Seed Cap Table ($1M raised at $4M Pre-Money)</text>
+    <text x="67.0" y="303.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#111827">Shareholder</text>
+    <text x="234.0" y="303.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#111827">Shares</text>
+    <text x="401.0" y="303.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#111827">Ownership %</text>
+    <text x="568.0" y="303.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#111827">Implied Paper Value</text>
+    <text x="67.0" y="321.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">Founder A</text>
+    <text x="234.0" y="321.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">500,000</text>
+    <text x="401.0" y="321.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">40.0%</text>
+    <text x="568.0" y="321.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">$2,000,000</text>
+    <text x="67.0" y="339.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">Founder B</text>
+    <text x="234.0" y="339.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">500,000</text>
+    <text x="401.0" y="339.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">40.0%</text>
+    <text x="568.0" y="339.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">$2,000,000</text>
+    <text x="67.0" y="357.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">Seed Investor</text>
+    <text x="234.0" y="357.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">250,000</text>
+    <text x="401.0" y="357.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">20.0%</text>
+    <text x="568.0" y="357.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">$1,000,000</text>
+    <text x="67.0" y="375.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">Total (Post-Money)</text>
+    <text x="234.0" y="375.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">1,250,000</text>
+    <text x="401.0" y="375.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">100.0%</text>
+    <text x="568.0" y="375.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">$5,000,000</text>
+    <text x="401.0" y="709.5" text-anchor="middle" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#374151">Issuing 250,000 new shares dilutes founders from 100% to 80% while keeping their stake worth $4</text>
+    <text x="69" y="741.5" font-family="'Kalam', 'Caveat', cursive, sans-serif" font-size="13.5" fill="#111827">📌 Watch the option pool shuffle: investors often ask for an unallocated ESOP pool INSIDE the pre-</text>
+  </g>
+</svg>

@@ -1,0 +1,186 @@
+{
+  "id": "demo_gradient_descent",
+  "title": "Gradient Descent",
+  "subtitle": "From intuition and partial derivatives to SGD, Momentum, and Adam",
+  "subject": "Machine Learning",
+  "learner_level": "intermediate",
+  "note_mode": "comprehensive",
+  "theme": "minimal_notebook",
+  "prerequisites": ["Derivatives & Chain Rule", "Loss Functions"],
+  "learning_objectives": [
+    "Understand why iterative optimization is needed when closed-form solutions fail.",
+    "Trace the role of the gradient vector and learning rate in every parameter update.",
+    "Recognize local minima, saddle points, and how SGD, Momentum, and Adam improve convergence."
+  ],
+  "chapters": [
+    {
+      "title": "Understanding Gradient Descent",
+      "overview": "How machine learning models iteratively turn prediction errors into better weights.",
+      "sections": [
+        {
+          "heading": "Core Mechanism & Update Rule",
+          "learning_objective": "Connect the loss landscape slope to parameter updates.",
+          "concepts": [
+            {
+              "name": "Gradient Descent",
+              "definition": "An iterative first-order optimization algorithm that adjusts model parameters opposite to the gradient of a loss function to minimize error.",
+              "explanation": {
+                "what_it_is": "Gradient descent repeatedly measures the slope (gradient) of the loss surface at the current parameter values and takes a small step downhill.",
+                "why_it_exists": "Complex models like neural networks have millions of nonlinear parameters, so setting derivatives to zero analytically has no closed-form solution.",
+                "how_it_works": "At step t, compute the gradient vector pointing uphill, negate it to point downhill, scale by the learning rate η, and subtract from current weights θ.",
+                "when_used": "Training linear/logistic regression at scale, neural networks, and differentiable parametric models."
+              },
+              "why_it_matters": "Virtually every modern deep learning optimizer is built on top of gradient descent.",
+              "analogy": {
+                "scenario": "A ball rolling down a foggy hillside toward the lowest valley",
+                "domain": "nature",
+                "mapping": "Height represents loss J(θ); horizontal position represents model weights θ; local slope under the ball is the gradient; and step size is governed by learning rate η.",
+                "limitations": "High-dimensional loss surfaces have saddle points and plateaus unlike 3D terrain, and pure gradient descent has no physical inertia unless Momentum is added."
+              },
+              "formulas": [
+                {
+                  "name": "Parameter Update Rule",
+                  "latex": "\\theta_{t+1} = \\theta_t - \\eta \\nabla_{\\theta} J(\\theta_t)",
+                  "plain_text": "θ_{t+1} = θ_t - η ∇J(θ_t)",
+                  "variables": {
+                    "θ_t": "Model parameters at step t",
+                    "η": "Learning rate (step size)",
+                    "∇J(θ_t)": "Gradient of loss J with respect to θ"
+                  },
+                  "derivation_note": "Subtracting the gradient moves in the direction of steepest local decrease."
+                }
+              ],
+              "examples": [
+                {
+                  "title": "Minimizing J(θ) = θ² numerically",
+                  "kind": "numerical",
+                  "description": "Start at θ₀ = 4.0 with learning rate η = 0.25 and gradient dJ/dθ = 2θ.",
+                  "steps": [
+                    "Step 1: gradient = 2(4.0) = 8.0 → θ₁ = 4.0 - 0.25(8.0) = 2.0",
+                    "Step 2: gradient = 2(2.0) = 4.0 → θ₂ = 2.0 - 0.25(4.0) = 1.0",
+                    "Step 3: gradient = 2(1.0) = 2.0 → θ₃ = 1.0 - 0.25(2.0) = 0.5 (converging toward 0)"
+                  ],
+                  "result": "Loss drops from 16.0 → 4.0 → 1.0 → 0.25 in three iterations."
+                }
+              ],
+              "relationships": [
+                {
+                  "target": "Learning Rate",
+                  "relationship": "controls_step_size",
+                  "explanation": "Scales how aggressively parameters move along the negative gradient."
+                },
+                {
+                  "target": "Loss Function",
+                  "relationship": "depends_on",
+                  "explanation": "Defines the error surface whose slope gradient descent descends."
+                }
+              ],
+              "key_takeaway": "Move opposite to the gradient, scaled carefully by the learning rate.",
+              "margin_note": "Gradient points UPHILL — always subtract it!"
+            }
+          ],
+          "diagrams": [
+            {
+              "id": "gd_loss_landscape",
+              "title": "Loss Landscape, Step Size & Minima",
+              "diagram_type": "math_illustration",
+              "concept": "Gradient Descent Loss Landscape",
+              "caption": "Iterative downhill steps follow -η∇J(θ) while watching out for shallow local basins.",
+              "parameters": {"preset": "convex_descent"}
+            }
+          ]
+        },
+        {
+          "heading": "Learning Rate, Local Minima & Optimizer Variants",
+          "learning_objective": "Compare Batch GD, SGD, Momentum, and Adam in practice.",
+          "concepts": [
+            {
+              "name": "Learning Rate & Minima",
+              "definition": "The hyperparameter η controlling parameter step magnitude on each update across a potentially non-convex loss surface.",
+              "explanation": {
+                "what_it_is": "Learning rate determines how far weights move per gradient evaluation, while local minima and saddle points shape where the trajectory settles.",
+                "why_it_exists": "A raw derivative gives direction and steepness, not a safe step scale.",
+                "how_it_works": "Tiny η causes painfully slow progress; oversized η bounces across valley walls or diverges. SGD introduces mini-batch noise that helps escape shallow local minima, Momentum accumulates velocity across consistent gradients, and Adam scales η per parameter.",
+                "when_used": "Tuning η (and schedules like cosine decay) is the single highest-leverage training decision."
+              },
+              "relationships": [
+                {
+                  "target": "SGD",
+                  "relationship": "specializes",
+                  "explanation": "Computes noisy gradients on mini-batches for speed and escaping shallow traps."
+                },
+                {
+                  "target": "Adam",
+                  "relationship": "specializes",
+                  "explanation": "Combines Momentum (1st moment) with adaptive per-parameter step scaling (2nd moment)."
+                }
+              ],
+              "memory_anchors": {
+                "common_misconceptions": [
+                  "A zero gradient does not guarantee a global minimum—it often marks a saddle point in high dimensions."
+                ],
+                "confused_terms": [
+                  {
+                    "term_a": "Batch GD",
+                    "term_b": "SGD",
+                    "distinction": "Batch GD averages over all N examples per step; SGD updates using one example or a small mini-batch."
+                  }
+                ]
+              },
+              "key_takeaway": "SGD brings speed and noise; Momentum smooths canyons; Adam adapts step sizes automatically."
+            }
+          ],
+          "comparison_tables": [
+            {
+              "title": "Gradient Descent Optimizer Family",
+              "headers": ["Method", "Gradient Estimate", "Key Advantage", "Watch-out"],
+              "rows": [
+                ["Batch GD", "Entire dataset", "Exact, stable direction", "Too slow on large datasets"],
+                ["Mini-batch SGD", "Small random batch", "Fast updates + escapes shallow minima", "Oscillates without LR decay"],
+                ["Momentum", "EMA of past gradients", "Speeds through narrow ravines", "Extra momentum hyperparameter β"],
+                ["Adam", "1st + 2nd gradient moments", "Works well out of the box", "May need decoupled weight decay (AdamW)"]
+              ]
+            }
+          ],
+          "diagrams": [
+            {
+              "id": "gd_optimizer_map",
+              "title": "From Loss Function to Modern Optimizers",
+              "diagram_type": "concept_map",
+              "concept": "Optimization Ecosystem",
+              "nodes": [
+                {"id": "loss", "label": "Loss Function J(θ)", "role": "primary"},
+                {"id": "grad", "label": "Gradient ∇J(θ)"},
+                {"id": "lr", "label": "Learning Rate η"},
+                {"id": "gd", "label": "Gradient Descent", "role": "primary"},
+                {"id": "sgd", "label": "SGD (Mini-batch)"},
+                {"id": "mom", "label": "Momentum"},
+                {"id": "adam", "label": "Adam Optimizer", "role": "accent"}
+              ],
+              "edges": [
+                {"source": "loss", "target": "grad", "label": "differentiate"},
+                {"source": "grad", "target": "gd", "label": "direction"},
+                {"source": "lr", "target": "gd", "label": "step size"},
+                {"source": "gd", "target": "sgd", "label": "stochastic"},
+                {"source": "sgd", "target": "mom", "label": "velocity"},
+                {"source": "mom", "target": "adam", "label": "+ adaptive scale"}
+              ],
+              "caption": "Prerequisite and specialization relationships connecting core optimization ideas."
+            }
+          ],
+          "sticky_notes": [
+            "If loss explodes to NaN in iteration 2, cut learning rate η by 10x first!"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": {
+    "Gradient ∇J(θ)": "Vector of partial derivatives pointing in the direction of steepest ascent.",
+    "Learning Rate η": "Scalar step size multiplier applied to the negative gradient.",
+    "Saddle Point": "Zero-gradient point that curves up in some directions and down in others."
+  },
+  "sources": [
+    {"source_id": "demo_1", "source_name": "examples/sample_input.md", "page_or_slide": 1, "section": "Gradient Descent"}
+  ]
+}

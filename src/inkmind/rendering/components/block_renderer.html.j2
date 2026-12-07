@@ -1,0 +1,201 @@
+{% if block.kind == "cover" %}
+  {% set nb = block.payload.notebook %}
+  <header class="notebook-cover-card">
+    <span class="cover-kicker">{{ nb.subject }} • {{ nb.learner_level.value | replace('_', ' ') | title }} • {{ theme.display_name }} • {{ density | upper }}</span>
+    <h1 class="notebook-title">{{ nb.title }}</h1>
+    {% if nb.subtitle %}
+      <p class="notebook-subtitle">{{ nb.subtitle }}</p>
+    {% endif %}
+    {% if nb.prerequisites and density != "revision" %}
+      <div style="font-size: 11.5px; color: var(--ink-muted); margin-bottom: 3px;">
+        <strong>Prerequisites:</strong> {{ nb.prerequisites | join(', ') }}
+      </div>
+    {% endif %}
+    {% if nb.learning_objectives and density != "revision" %}
+      <div class="objectives-grid">
+        <strong style="font-size: 12px;">Learning Goals</strong>
+        <ul>
+          {% for obj in nb.learning_objectives %}
+            <li>{{ obj }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </header>
+
+{% elif block.kind == "chapter_header" %}
+  {% set ch = block.payload.chapter %}
+  <div class="chapter-banner" id="{{ ch.id }}">
+    <h2>Chapter {{ block.payload.chapter_number }}: {{ ch.title }}</h2>
+    {% if ch.overview and density == "descriptive" %}
+      <p class="chapter-overview">{{ ch.overview }}</p>
+    {% endif %}
+  </div>
+
+{% elif block.kind == "section_header" %}
+  {% set sec = block.payload.section %}
+  <div class="section-header-block" id="{{ sec.id }}">
+    <h3 class="section-heading heading-{{ theme.heading_style }}">{{ sec.heading }}</h3>
+    {% if block.payload.heading_underline_svg %}
+      {{ block.payload.heading_underline_svg | safe }}
+    {% endif %}
+    {% if sec.learning_objective and density == "descriptive" %}
+      <p class="section-objective">🎯 {{ sec.learning_objective }}</p>
+    {% endif %}
+    {% if sec.intro %}
+      <p style="margin: 2px 0 0 0;">{{ sec.intro }}</p>
+    {% endif %}
+  </div>
+
+{% elif block.kind == "spread_pair" %}
+  <div class="spread-pair">
+    {% with payload = block.payload.left %}
+      {% include "components/concept_card.html.j2" %}
+    {% endwith %}
+    {% with visual_data = block.payload.right_visual %}
+      {% include "components/visual_plate.html.j2" %}
+    {% endwith %}
+  </div>
+
+{% elif block.kind == "compact_grid_pair" %}
+  <div class="compact-grid-pair">
+    {% for sub_block in [block.payload.left_block, block.payload.right_block] %}
+      {% with payload = sub_block.payload %}
+        {% if sub_block.kind == "formula" %}
+          {% include "components/formula_block.html.j2" %}
+        {% elif sub_block.kind == "analogy" %}
+          {% include "components/analogy_card.html.j2" %}
+        {% elif sub_block.kind == "example" %}
+          {% include "components/example_box.html.j2" %}
+        {% elif sub_block.kind == "relationships" %}
+          {% set c = sub_block.payload.concept %}
+          <aside class="relationships-card searchable-block">
+            {% if c.relationships %}
+              <strong>Connections:</strong>
+              <ul class="rel-list">
+                {% for rel in c.relationships %}
+                  <li>
+                    <span class="tag-pill">{{ rel.relationship | replace('_', ' ') }}</span>
+                    <strong>{{ rel.target }}</strong> — {{ rel.explanation }}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if c.memory_anchors and c.memory_anchors.common_misconceptions %}
+              <div style="margin-top: 3px;">
+                <strong>Watch out:</strong>
+                <ul class="rel-list">
+                  {% for m in c.memory_anchors.common_misconceptions %}
+                    <li>{{ m }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+            {% if c.key_takeaway %}
+              <div class="takeaway-banner">★ {{ c.key_takeaway }}</div>
+            {% endif %}
+          </aside>
+        {% endif %}
+      {% endwith %}
+    {% endfor %}
+  </div>
+
+{% elif block.kind == "visual_plate" %}
+  {% with visual_data = block.payload.visual %}
+    {% include "components/visual_plate.html.j2" %}
+  {% endwith %}
+
+{% elif block.kind == "concept_core" %}
+  {% with payload = block.payload %}
+    {% include "components/concept_card.html.j2" %}
+  {% endwith %}
+
+{% elif block.kind == "formula" %}
+  {% with payload = block.payload %}
+    {% include "components/formula_block.html.j2" %}
+  {% endwith %}
+
+{% elif block.kind == "analogy" %}
+  {% with payload = block.payload %}
+    {% include "components/analogy_card.html.j2" %}
+  {% endwith %}
+
+{% elif block.kind == "example" %}
+  {% with payload = block.payload %}
+    {% include "components/example_box.html.j2" %}
+  {% endwith %}
+
+{% elif block.kind == "relationships" %}
+  {% set c = block.payload.concept %}
+  <aside class="relationships-card searchable-block">
+    {% if c.relationships %}
+      <strong>Connections:</strong>
+      <ul class="rel-list">
+        {% for rel in c.relationships %}
+          <li>
+            <span class="tag-pill">{{ rel.relationship | replace('_', ' ') }}</span>
+            <strong>{{ rel.target }}</strong> — {{ rel.explanation }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if c.memory_anchors and c.memory_anchors.common_misconceptions %}
+      <div style="margin-top: 3px;">
+        <strong>Watch out:</strong>
+        <ul class="rel-list">
+          {% for m in c.memory_anchors.common_misconceptions %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if c.memory_anchors and c.memory_anchors.confused_terms %}
+      <div style="margin-top: 3px;">
+        {% for ct in c.memory_anchors.confused_terms %}
+          <div><strong>{{ ct.term_a }} vs {{ ct.term_b }}:</strong> {{ ct.distinction }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if c.key_takeaway %}
+      <div class="takeaway-banner">★ {{ c.key_takeaway }}</div>
+    {% endif %}
+  </aside>
+
+{% elif block.kind == "diagram" %}
+  {% include "components/diagram_block.html.j2" %}
+
+{% elif block.kind == "comparison_table" %}
+  {% include "components/comparison_table.html.j2" %}
+
+{% elif block.kind == "sticky_note" %}
+  {% include "components/sticky_note.html.j2" %}
+
+{% elif block.kind == "back_matter" %}
+  {% set nb = block.payload.notebook %}
+  <section class="back-matter-card searchable-block" id="back-matter">
+    {% if nb.glossary %}
+      <h3>Quick Glossary</h3>
+      <ul class="rel-list">
+        {% for term, desc in nb.glossary.items() %}
+          <li><strong>{{ term }}:</strong> {{ desc }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if nb.sources and nb.page_layout.show_source_references %}
+      <h3 style="margin-top: 6px;">Sources</h3>
+      <ul class="rel-list">
+        {% for src in nb.sources %}
+          <li>{{ src.source_name }}{% if src.page_or_slide %} (p./slide {{ src.page_or_slide }}){% endif %}{% if src.section %} — {{ src.section }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if nb.uncertainties %}
+      <h3 style="margin-top: 6px;">Notes &amp; Limitations</h3>
+      <ul class="rel-list">
+        {% for u in nb.uncertainties %}
+          <li>{{ u }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endif %}

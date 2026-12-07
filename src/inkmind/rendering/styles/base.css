@@ -1,0 +1,785 @@
+/* InkMind 2.0 Paper-Savvy Notebook Stylesheet */
+:root {
+  --bg-paper: {{ theme.background }};
+  --bg-card: {{ theme.card_bg }};
+  --paper-line: {{ theme.paper_line }};
+  --margin-line: {{ theme.margin_line }};
+  --ink-primary: {{ theme.primary_ink }};
+  --ink-muted: {{ theme.muted_ink }};
+  --accent-primary: {{ theme.accent_primary }};
+  --accent-secondary: {{ theme.accent_secondary }};
+  --accent-highlight: {{ theme.accent_highlight }};
+  --font-heading: '{{ theme.heading_font }}', 'Caveat', cursive, sans-serif;
+  --font-body: '{{ theme.body_font }}', 'Patrick Hand', 'Inter', sans-serif;
+  --font-annotation: '{{ theme.annotation_font }}', 'Caveat', cursive, sans-serif;
+  --font-mono: '{{ theme.mono_font }}', 'JetBrains Mono', monospace;
+  --page-w: {{ layout.width_mm }}mm;
+  --page-h: {{ layout.height_mm }}mm;
+  --pad-top: {{ layout.margin_top_mm }}mm;
+  --pad-right: {{ layout.margin_right_mm }}mm;
+  --pad-bottom: {{ layout.margin_bottom_mm }}mm;
+  --pad-left: {{ layout.margin_left_mm }}mm;
+  --hw-line-scale: {{ hw.line_spacing_scale }};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 13.2px;
+  line-height: calc(1.42 * var(--hw-line-scale));
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Density Variations */
+.density-compact {
+  font-size: 12.6px;
+  line-height: calc(1.36 * var(--hw-line-scale));
+}
+
+.density-descriptive {
+  font-size: 14px;
+  line-height: calc(1.52 * var(--hw-line-scale));
+}
+
+.density-revision {
+  font-size: 12px;
+  line-height: 1.32;
+}
+
+/* Authentic Paper Surface Patterns */
+.paper-lined {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, transparent 0, transparent calc(var(--pad-left) - 4mm), var(--margin-line) calc(var(--pad-left) - 4mm), var(--margin-line) calc(var(--pad-left) - 3.6mm), transparent calc(var(--pad-left) - 3.6mm)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--paper-line) 23px, var(--paper-line) 24px);
+}
+
+.paper-sketch_paper {
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, transparent 0, transparent calc(var(--pad-left) - 4mm), var(--margin-line) calc(var(--pad-left) - 4mm), var(--margin-line) calc(var(--pad-left) - 3.6mm), transparent calc(var(--pad-left) - 3.6mm));
+  background-size: 18px 18px, 100% 100%;
+}
+
+.paper-grid {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.paper-dot {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(var(--paper-line) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+.paper-blank {
+  background-color: var(--bg-paper);
+}
+
+/* Paged Notebook Sheet */
+.paged-body {
+  background: #cbd5e1;
+}
+
+.notebook-page {
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 10px auto;
+  padding: var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  page-break-after: always;
+  break-after: page;
+}
+
+.notebook-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.page-running-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  border-bottom: 1px dashed var(--paper-line);
+  padding-bottom: 3px;
+  margin-bottom: 7px;
+  flex-shrink: 0;
+}
+
+.page-content-flow {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.density-descriptive .page-content-flow {
+  gap: 11px;
+}
+
+.page-running-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  border-top: 1px dashed var(--paper-line);
+  padding-top: 4px;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* Handwritten Kinematic Words & Highlights */
+.hw-word {
+  will-change: auto;
+}
+
+.ink-highlight,
+.hw-highlight {
+  background: linear-gradient(104deg, transparent 0.5%, var(--accent-highlight) 3%, var(--accent-highlight) 96%, transparent 99%);
+  padding: 0 3px;
+  border-radius: 3px 6px 4px 5px;
+  font-weight: 600;
+}
+
+.hw-underline-svg {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 9px;
+  margin-top: -2px;
+  margin-bottom: 3px;
+}
+
+.hw-arrow-svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Notebook Cover Masthead (Integrated onto paper, not a boxed slide) */
+.notebook-cover-card {
+  padding: 8px 12px 10px 12px;
+  border-bottom: 2px solid var(--ink-primary);
+  position: relative;
+}
+
+.cover-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-primary);
+  margin-bottom: 3px;
+}
+
+.notebook-title {
+  font-family: var(--font-heading);
+  font-size: 31px;
+  line-height: 1.05;
+  margin: 0 0 4px 0;
+  color: var(--ink-primary);
+}
+
+.density-compact .notebook-title {
+  font-size: 27px;
+}
+
+.notebook-subtitle {
+  margin: 0 0 5px 0;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.objectives-grid ul {
+  margin: 2px 0 0 18px;
+  padding: 0;
+}
+
+/* Chapters & Section Headings */
+.chapter-banner {
+  padding: 3px 10px;
+  border-left: 3.5px solid var(--accent-primary);
+}
+
+.chapter-banner h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.chapter-overview {
+  margin: 1px 0 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.section-header-block {
+  margin-top: 2px;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin: 0;
+  color: var(--accent-primary);
+  display: inline-block;
+}
+
+.heading-marker {
+  background: linear-gradient(180deg, transparent 54%, var(--accent-highlight) 54%);
+  padding: 0 6px;
+}
+
+.heading-boxed {
+  border: 1.5px solid var(--accent-primary);
+  padding: 1px 8px;
+  border-radius: 5px 8px 6px 4px;
+}
+
+.section-objective {
+  margin: 1px 0 2px 0;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Paper-Savvy Multi-Column Spreads */
+.spread-pair {
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.density-descriptive .spread-pair {
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+}
+
+.compact-grid-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Sheet-Native Handwritten Writing Blocks (blend onto paper, no heavy boxes) */
+.concept-flow {
+  padding: 4px 6px 6px 8px;
+  border-left: 2.5px dashed var(--accent-primary);
+  position: relative;
+}
+
+.concept-flow-head {
+  padding-bottom: 3px;
+}
+
+.concept-flow-cont {
+  padding-top: 3px;
+}
+
+.concept-name-cont {
+  font-size: 17.5px;
+  opacity: 0.92;
+}
+
+.concept-cont-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.concept-cont-cue {
+  margin-top: 3px;
+  font-family: var(--font-annotation);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.concept-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.concept-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--accent-primary);
+}
+
+.tag-pill {
+  font-family: var(--font-mono);
+  font-size: 9.2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--paper-line);
+  color: var(--ink-muted);
+  background: var(--bg-card);
+}
+
+.definition-line {
+  margin: 3px 0 5px 0;
+  padding: 3px 7px;
+  background: rgba(254, 240, 138, 0.28);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 2px 6px 6px 2px;
+}
+
+.why-matters {
+  margin-top: 4px;
+  font-size: 0.93em;
+  color: var(--ink-muted);
+}
+
+.margin-callout {
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-left: 2px solid var(--accent-secondary);
+  font-family: var(--font-annotation);
+  font-size: 14.5px;
+  color: var(--accent-secondary);
+}
+
+/* Formula Sketch Block */
+.formula-card {
+  background: var(--bg-card);
+  border: 1.6px solid var(--ink-primary);
+  border-radius: 6px 12px 8px 10px;
+  padding: 7px 11px;
+  box-shadow: 2px 2px 0 var(--paper-line);
+}
+
+.formula-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary);
+  margin-bottom: 3px;
+}
+
+.formula-display {
+  text-align: center;
+  padding: 4px 6px;
+  margin: 2px 0;
+  font-size: 14.5px;
+  overflow-x: auto;
+}
+
+.formula-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.formula-var-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: var(--bg-paper);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--paper-line);
+}
+
+/* Analogy & Example Sketch Blocks */
+.analogy-card {
+  background: rgba(255, 251, 235, 0.78);
+  border: 1.4px dashed var(--ink-muted);
+  border-radius: 8px 4px 10px 6px;
+  padding: 7px 10px;
+}
+
+.analogy-header {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.analogy-limits {
+  margin-top: 3px;
+  font-size: 0.9em;
+  color: var(--ink-muted);
+}
+
+.example-card {
+  background: var(--bg-card);
+  border: 1.4px solid var(--paper-line);
+  border-left: 3.5px solid var(--accent-secondary);
+  border-radius: 4px 10px 6px 8px;
+  padding: 7px 10px;
+}
+
+.example-title {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  margin: 0 0 3px 0;
+}
+
+.example-steps {
+  margin: 3px 0 3px 16px;
+  padding: 0;
+}
+
+.example-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 6px 8px;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+
+.example-result {
+  margin-top: 3px;
+  font-weight: 600;
+  color: var(--accent-secondary);
+}
+
+/* Visual Plate (Generated Raster Illustration + Handwritten Overlay Annotations) */
+.visual-plate {
+  background: var(--bg-card);
+  border: 1.8px solid var(--ink-primary);
+  border-radius: 8px 12px 6px 10px;
+  padding: 7px 9px;
+  position: relative;
+}
+
+.visual-plate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.visual-plate-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.visual-plate-img-frame {
+  position: relative;
+  text-align: center;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--paper-line);
+  background: #ffffff;
+}
+
+.visual-plate-img-frame img {
+  max-width: 100%;
+  max-height: 225px;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.density-descriptive .visual-plate-img-frame img {
+  max-height: 295px;
+}
+
+.visual-overlay-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 5px;
+}
+
+.overlay-label-chip {
+  font-family: var(--font-annotation);
+  font-size: 13.5px;
+  color: var(--accent-primary);
+  background: var(--bg-paper);
+  border: 1.2px dashed var(--accent-primary);
+  padding: 0 7px;
+  border-radius: 999px;
+}
+
+.visual-overlay-annotations {
+  margin-top: 4px;
+  font-family: var(--font-annotation);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Honest Pending Illustration Frame (never fakes an AI image) */
+.pending-illustration-box {
+  border: 1.8px dashed var(--accent-primary);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(248, 250, 252, 0.7),
+    rgba(248, 250, 252, 0.7) 10px,
+    rgba(226, 232, 240, 0.25) 10px,
+    rgba(226, 232, 240, 0.25) 20px
+  );
+  border-radius: 8px;
+  padding: 10px 11px;
+  text-align: left;
+}
+
+.pending-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+/* Relationships, Tables, Diagrams & Sticky Notes */
+.relationships-card {
+  padding: 5px 9px;
+  border-left: 2.5px solid var(--paper-line);
+  font-size: 0.94em;
+}
+
+.rel-list {
+  margin: 2px 0;
+  padding-left: 16px;
+}
+
+.takeaway-banner {
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: var(--accent-highlight);
+  border-radius: 4px 8px 5px 6px;
+  font-weight: 600;
+}
+
+.diagram-card {
+  background: var(--bg-card);
+  border: 1.4px solid var(--paper-line);
+  border-radius: 8px;
+  padding: 6px;
+  text-align: center;
+}
+
+.diagram-svg-wrap svg {
+  max-width: 100%;
+  max-height: 290px;
+  height: auto;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.density-compact .diagram-svg-wrap svg {
+  max-height: 195px;
+}
+
+.density-revision .diagram-svg-wrap svg {
+  max-height: 185px;
+}
+
+.density-descriptive .diagram-svg-wrap svg {
+  max-height: 360px;
+}
+
+.diagram-caption {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.comparison-card {
+  background: var(--bg-card);
+  border: 1.4px solid var(--paper-line);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.comparison-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+.comparison-card th {
+  background: var(--bg-paper);
+  color: var(--accent-primary);
+  text-align: left;
+  padding: 4px 7px;
+  border-bottom: 2px solid var(--accent-primary);
+}
+
+.comparison-card td {
+  padding: 4px 7px;
+  border-bottom: 1px solid var(--paper-line);
+  vertical-align: top;
+}
+
+.sticky-note-card {
+  background: var(--accent-highlight);
+  border: 1.2px solid rgba(15, 23, 42, 0.18);
+  border-radius: 4px 12px 4px 10px;
+  padding: 6px 11px;
+  box-shadow: 2px 3px 5px rgba(15, 23, 42, 0.08);
+  font-family: var(--font-annotation);
+  font-size: 14.5px;
+}
+
+.back-matter-card {
+  border-top: 1.5px dashed var(--paper-line);
+  padding: 6px 8px;
+  font-size: 11.5px;
+}
+
+.back-matter-card h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  margin: 0 0 4px 0;
+  color: var(--accent-primary);
+}
+
+/* Interactive Viewer Shell */
+.interactive-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.toc-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: #f8fafc;
+  border-right: 1px solid #cbd5e1;
+  padding: 16px 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+.toc-brand {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin: 0 0 2px 0;
+}
+
+.toc-search {
+  width: 100%;
+  padding: 6px 9px;
+  margin: 8px 0 12px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 12.5px;
+}
+
+.toc-link {
+  display: block;
+  padding: 4px 6px;
+  border-radius: 5px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.toc-link:hover {
+  background: #e2e8f0;
+}
+
+.interactive-main {
+  padding: 20px 28px;
+  max-width: 980px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+@media (max-width: 860px) {
+  .interactive-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-sidebar {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #cbd5e1;
+  }
+}
+
+@media (max-width: 640px) {
+  .interactive-main .spread-pair,
+  .interactive-main .compact-grid-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@page {
+  size: {{ layout.width_mm }}mm {{ layout.height_mm }}mm;
+  margin: 0;
+}
+
+@media print {
+  .paged-body {
+    background: none;
+  }
+  .notebook-page {
+    margin: 0;
+    box-shadow: none;
+  }
+  .toc-sidebar,
+  .no-print {
+    display: none !important;
+  }
+  .interactive-layout {
+    display: block;
+  }
+  .interactive-main {
+    max-width: none;
+    padding: 0;
+  }
+}

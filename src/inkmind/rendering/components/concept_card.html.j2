@@ -1,0 +1,38 @@
+{% set c = payload.concept %}
+{% set split_role = payload.split_role | default("") %}
+<article class="concept-flow searchable-block{% if split_role == 'head' %} concept-flow-head{% elif split_role == 'cont' %} concept-flow-cont{% endif %}" id="concept-{{ c.id }}{% if split_role == 'cont' %}-cont{% endif %}">
+  {% if split_role == "cont" %}
+    <div class="concept-header-line">
+      <h4 class="concept-name concept-name-cont">{{ c.name }} <span class="concept-cont-badge">(cont.)</span></h4>
+    </div>
+    <div>{{ payload.explanation_html | safe if payload.explanation_html else c.explanation_text() }}</div>
+    {% if c.why_it_matters %}
+      <div class="why-matters"><strong>Why it matters:</strong> {{ payload.why_html | safe if payload.why_html else c.why_it_matters }}</div>
+    {% endif %}
+    {% if c.margin_note and layout.show_margin_notes %}
+      <div class="margin-callout">✎ {{ payload.margin_html | safe if payload.margin_html else c.margin_note }}</div>
+    {% endif %}
+  {% else %}
+    <div class="concept-header-line">
+      <h4 class="concept-name">{{ c.name }}</h4>
+      <span class="tag-pill">{{ c.epistemic_status.value | replace('_', ' ') }}</span>
+    </div>
+    {% if payload.name_underline_svg %}
+      {{ payload.name_underline_svg | safe }}
+    {% endif %}
+    <div class="definition-line">
+      <strong>Definition:</strong> {{ payload.definition_html | safe if payload.definition_html else c.definition }}
+    </div>
+    <div>{{ payload.explanation_html | safe if payload.explanation_html else c.explanation_text() }}</div>
+    {% if split_role == "head" %}
+      <div class="concept-cont-cue">↳ continued on next page</div>
+    {% else %}
+      {% if c.why_it_matters %}
+        <div class="why-matters"><strong>Why it matters:</strong> {{ payload.why_html | safe if payload.why_html else c.why_it_matters }}</div>
+      {% endif %}
+      {% if c.margin_note and layout.show_margin_notes %}
+        <div class="margin-callout">✎ {{ payload.margin_html | safe if payload.margin_html else c.margin_note }}</div>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+</article>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123" role="img" aria-label="Gradient Descent — Deep Visual Guide Page 4">
+  <g id="layer-background">
+    <rect x="0" y="0" width="794" height="1123" fill="#FDFBF2"/>
+    <line x1="0" y1="79" x2="794" y2="79" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="103" x2="794" y2="103" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="127" x2="794" y2="127" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="151" x2="794" y2="151" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="175" x2="794" y2="175" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="199" x2="794" y2="199" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="223" x2="794" y2="223" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="247" x2="794" y2="247" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="271" x2="794" y2="271" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="295" x2="794" y2="295" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="319" x2="794" y2="319" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="343" x2="794" y2="343" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="367" x2="794" y2="367" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="391" x2="794" y2="391" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="415" x2="794" y2="415" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="439" x2="794" y2="439" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="463" x2="794" y2="463" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="487" x2="794" y2="487" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="511" x2="794" y2="511" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="535" x2="794" y2="535" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="559" x2="794" y2="559" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="583" x2="794" y2="583" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="607" x2="794" y2="607" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="631" x2="794" y2="631" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="655" x2="794" y2="655" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="679" x2="794" y2="679" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="703" x2="794" y2="703" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="727" x2="794" y2="727" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="751" x2="794" y2="751" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="775" x2="794" y2="775" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="799" x2="794" y2="799" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="823" x2="794" y2="823" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="847" x2="794" y2="847" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="871" x2="794" y2="871" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="895" x2="794" y2="895" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="919" x2="794" y2="919" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="943" x2="794" y2="943" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="967" x2="794" y2="967" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="991" x2="794" y2="991" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="1015" x2="794" y2="1015" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="1039" x2="794" y2="1039" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="0" y1="1063" x2="794" y2="1063" stroke="#E5E0CE" stroke-width="0.85"/>
+    <line x1="45" y1="0" x2="45" y2="1123" stroke="#B9D5CE" stroke-width="1.15"/>
+  </g>
+  <g id="layer-images">
+  </g>
+  <g id="layer-diagrams">
+  </g>
+  <g id="layer-annotations">
+    <line x1="57" y1="56" x2="745" y2="56" stroke="#E5E0CE" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="57" y1="1066" x2="745" y2="1066" stroke="#E5E0CE" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="57" y1="69.0" x2="57" y2="103.5" stroke="#E5E0CE" stroke-width="2.2"/>
+    <rect x="57.0" y="111.5" width="688.0" height="142.0" rx="7.0" fill="#FFFFFF" stroke="#E5E0CE" stroke-width="1.3"/>
+    <rect x="57.0" y="261.5" width="688.0" height="42.0" rx="7.0" fill="#ECFCCB" stroke="none"/><path d="M 64.0,261.9 Q 401.0,261.7 738.0,261.1 Q 745.0,261.5 745.9,268.5 L 745.4,296.5 Q 745.0,303.5 738.0,303.7 Q 401.0,303.1 64.0,304.4 Q 57.0,303.5 57.2,296.5 L 56.6,268.5 Q 57.0,261.5 64.0,261.9 Z" fill="none" stroke="#4B5D5F" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer-text">
+    <text x="57" y="49" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#4B5D5F">InkMind • Gradient Descent — Deep Visual Guide</text>
+    <text x="745" y="49" text-anchor="end" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#4B5D5F">2. Saddle Points, Mini-Batch Noise &amp; Adaptive Optimizers</text>
+    <text x="57" y="1080" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#4B5D5F">Illustrated Science Notebook • Descriptive</text>
+    <text x="745" y="1080" text-anchor="end" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#4B5D5F">Page 4 of 4</text>
+    <text x="67" y="85.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" fill="#1C2B2D">★ Combine stochastic noise (SGD) or adaptive curvature scaling (Adam/AdamW) with learning-rate </text>
+    <text x="67" y="129.5" font-family="'Caveat', 'Caveat', cursive, sans-serif" font-size="15.5" font-weight="700" fill="#0F766E">Detailed Comparison of First-Order Optimizers</text>
+    <text x="67.0" y="147.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1C2B2D">Optimizer</text>
+    <text x="234.0" y="147.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1C2B2D">Memory Overhead</text>
+    <text x="401.0" y="147.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1C2B2D">Ravine Behavior</text>
+    <text x="568.0" y="147.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1C2B2D">Typical Use Case</text>
+    <text x="67.0" y="165.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Batch GD</text>
+    <text x="234.0" y="165.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">O(1) params</text>
+    <text x="401.0" y="165.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Slow, deterministic zig-</text>
+    <text x="568.0" y="165.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Small convex problems</text>
+    <text x="67.0" y="183.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Mini-batch SGD</text>
+    <text x="234.0" y="183.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">O(1) params</text>
+    <text x="401.0" y="183.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Noisy; escapes shallow t</text>
+    <text x="568.0" y="183.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Vision CNNs with cosine </text>
+    <text x="67.0" y="201.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">SGD + Momentum</text>
+    <text x="234.0" y="201.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">1× velocity buffer</text>
+    <text x="401.0" y="201.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Smooths transverse oscil</text>
+    <text x="568.0" y="201.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">ResNets, classic deep mo</text>
+    <text x="67.0" y="219.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Adam / AdamW</text>
+    <text x="234.0" y="219.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">2× moment buffers</text>
+    <text x="401.0" y="219.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Fast early progress per </text>
+    <text x="568.0" y="219.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#4B5D5F">Transformers, NLP, rapid</text>
+    <text x="69" y="279.5" font-family="'Caveat', 'Caveat', cursive, sans-serif" font-size="13.5" fill="#1C2B2D">📌 Rule of thumb: warmup η linearly for the first 3-5% of steps in Transformers, then cosine decay</text>
+    <text x="57" y="329.5" font-family="'Caveat', 'Caveat', cursive, sans-serif" font-size="16" font-weight="700" fill="#0F766E">Glossary &amp; Sources</text>
+    <text x="65" y="345.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#1C2B2D">• Gradient ∇J(θ): Vector of partial derivatives pointing in the direction of steepest ascent.</text>
+    <text x="65" y="360.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#1C2B2D">• Learning Rate η: Hyperparameter controlling step length along the negative gradient.</text>
+    <text x="65" y="375.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#1C2B2D">• Saddle Point: Zero-gradient point that is a minimum along some axes and a maximum along others.</text>
+    <text x="65" y="390.5" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#1C2B2D">• Lipchitz Curvature L: Upper bound on second derivative controlling maximum stable step size η &lt;</text>
+  </g>
+</svg>

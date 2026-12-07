@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ notebook.title }} — InkMind Interactive Notebook</title>
+  <style>{{ font_face_css | safe }}</style>
+  {% if katex_css %}
+  <style>{{ katex_css | safe }}</style>
+  {% endif %}
+  <style>{{ base_css | safe }}</style>
+</head>
+<body class="paper-{{ theme.paper_pattern }} density-{{ density }}">
+  <div class="interactive-layout">
+    <nav class="toc-sidebar no-print" aria-label="Notebook Navigation">
+      <div class="toc-brand">InkMind</div>
+      <div style="font-size: 11px; color: #64748b; margin-bottom: 6px;">{{ theme.display_name }} • {{ density | title }}</div>
+      <input
+        id="inkmind-search"
+        class="toc-search"
+        type="search"
+        placeholder="Filter concepts &amp; notes..."
+        aria-label="Search notebook"
+      />
+      <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 5px;">Contents</div>
+      {% for ch in notebook.chapters %}
+        <a class="toc-link" href="#{{ ch.id }}" style="font-weight: 700;">{{ ch.title }}</a>
+        {% for sec in ch.sections %}
+          <a class="toc-link" href="#{{ sec.id }}" style="padding-left: 14px;">{{ sec.heading }}</a>
+          {% for c in sec.concepts %}
+            <a class="toc-link" href="#concept-{{ c.id }}" style="padding-left: 26px; font-size: 11px; color: #475569;">• {{ c.name }}</a>
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+      {% if notebook.glossary or notebook.sources %}
+        <a class="toc-link" href="#back-matter" style="font-weight: 700; margin-top: 6px;">Glossary &amp; Sources</a>
+      {% endif %}
+    </nav>
+
+    <main class="interactive-main density-{{ density }}">
+      {% for page in pages %}
+        {% for block in page.blocks %}
+          {% include "components/block_renderer.html.j2" %}
+        {% endfor %}
+      {% endfor %}
+    </main>
+  </div>
+
+  {% if katex_js %}
+  <script>{{ katex_js | safe }}</script>
+  {% endif %}
+  <script>
+    (function () {
+      try {
+        if (window.katex) {
+          document.querySelectorAll('.math-expr').forEach(function (el) {
+            var tex = el.getAttribute('data-latex');
+            if (tex) {
+              window.katex.render(tex, el, { displayMode: true, throwOnError: false });
+            }
+          });
+        }
+      } catch (e) {}
+
+      var searchInput = document.getElementById('inkmind-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function (ev) {
+          var q = (ev.target.value || '').trim().toLowerCase();
+          document.querySelectorAll('.searchable-block').forEach(function (blk) {
+            if (!q) {
+              blk.style.display = '';
+              return;
+            }
+            var txt = (blk.textContent || '').toLowerCase();
+            blk.style.display = txt.indexOf(q) !== -1 ? '' : 'none';
+          });
+        });
+      }
+      window.__INKMIND_READY__ = true;
+    })();
+  </script>
+</body>
+</html>

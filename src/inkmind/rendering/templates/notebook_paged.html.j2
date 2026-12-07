@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ notebook.title }} — InkMind Notebook</title>
+  <style>{{ font_face_css | safe }}</style>
+  {% if katex_css %}
+  <style>{{ katex_css | safe }}</style>
+  {% endif %}
+  <style>{{ base_css | safe }}</style>
+</head>
+<body class="paged-body density-{{ density }}">
+  {% for page in pages %}
+  <section class="notebook-page paper-{{ theme.paper_pattern }} density-{{ density }}" data-page="{{ page.page_number }}">
+    <header class="page-running-header">
+      <span><strong>InkMind</strong> • {{ notebook.title }}</span>
+      <span>{{ page.section_heading or page.chapter_title or notebook.subject }}</span>
+    </header>
+    <main class="page-content-flow">
+      {% for block in page.blocks %}
+        {% include "components/block_renderer.html.j2" %}
+      {% endfor %}
+    </main>
+    <footer class="page-running-footer">
+      <span>{{ theme.display_name }} • {{ density | title }} • {{ notebook.learner_level.value | replace('_', ' ') | title }}</span>
+      {% if layout.show_page_numbers %}
+      <span>Page {{ page.page_number }} of {{ page.total_pages }}</span>
+      {% endif %}
+    </footer>
+  </section>
+  {% endfor %}
+
+  {% if katex_js %}
+  <script>{{ katex_js | safe }}</script>
+  {% endif %}
+  <script>
+    (function () {
+      try {
+        if (window.katex) {
+          document.querySelectorAll('.math-expr').forEach(function (el) {
+            var tex = el.getAttribute('data-latex');
+            if (tex) {
+              window.katex.render(tex, el, { displayMode: true, throwOnError: false });
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('KaTeX render fallback:', e);
+      }
+      window.__INKMIND_READY__ = true;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<aside class="sticky-note-card searchable-block">
+  <strong>📌 Study Sticky Note</strong>
+  <ul style="margin: 3px 0 0 18px; padding: 0;">
+    {% for note in block.payload.notes %}
+      <li>{{ note }}</li>
+    {% endfor %}
+  </ul>
+</aside>

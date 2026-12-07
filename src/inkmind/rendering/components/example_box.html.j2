@@ -1,0 +1,18 @@
+{% set ex = payload.example %}
+<div class="example-card searchable-block">
+  <div class="example-title">Example{% if ex.title %}: {{ ex.title }}{% endif %}</div>
+  <div>{{ payload.desc_html | safe if payload.desc_html else ex.description }}</div>
+  {% if ex.steps %}
+    <ol class="example-steps">
+      {% for st in (payload.steps_html if payload.steps_html else ex.steps) %}
+        <li>{{ st | safe if payload.steps_html else st }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+  {% if ex.code %}
+    <pre class="example-code"><code>{{ ex.code }}</code></pre>
+  {% endif %}
+  {% if ex.result %}
+    <div class="example-result">⇒ {{ payload.result_html | safe if payload.result_html else ex.result }}</div>
+  {% endif %}
+</div>

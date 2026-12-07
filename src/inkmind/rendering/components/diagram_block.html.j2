@@ -1,0 +1,7 @@
+{% set d = block.payload.diagram %}
+<figure class="diagram-card searchable-block" style="margin: 0;">
+  <div class="diagram-svg-wrap">{{ d.svg_content | safe }}</div>
+  {% if d.caption %}
+    <figcaption class="diagram-caption">{{ d.caption }}</figcaption>
+  {% endif %}
+</figure>

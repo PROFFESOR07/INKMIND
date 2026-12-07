@@ -1,0 +1,52 @@
+{% set v = visual_data %}
+<figure class="visual-plate searchable-block" data-concept-id="{{ v.concept_id }}" style="margin: 0;">
+  <div class="visual-plate-header">
+    <span class="visual-plate-title">{{ v.subject }}</span>
+    <span class="tag-pill">{{ v.style | replace('_', ' ') }}</span>
+  </div>
+
+  {% if v.img_src %}
+    <div class="visual-plate-img-frame">
+      <img src="{{ v.img_src }}" alt="{{ v.subject }}" />
+    </div>
+    {% if v.is_mock %}
+      <div style="font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-muted); margin-top: 3px;">
+        [Test/Mock Raster Asset • Provider: {{ v.provider }}]
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="pending-illustration-box">
+      <span class="pending-badge">PENDING AI ILLUSTRATION</span>
+      <div style="font-size: 12px; font-weight: 600; color: var(--ink-primary);">
+        Subject: {{ v.subject }}
+      </div>
+      <div style="font-size: 11px; color: var(--ink-muted); margin-top: 2px;">
+        Aspect: {{ v.aspect_ratio }} • Placement: {{ v.placement | replace('_', ' ') }}
+      </div>
+      {% if v.error_reason %}
+        <div style="font-family: var(--font-mono); font-size: 10px; color: #92400e; margin-top: 4px;">
+          {{ v.error_reason }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if v.labels_html %}
+    <div class="visual-overlay-labels" aria-label="Handwritten Diagram Labels">
+      {% for lbl_html in v.labels_html %}
+        <span class="overlay-label-chip">{{ lbl_html | safe }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if v.annotations_html %}
+    <div class="visual-overlay-annotations">
+      {{ v.arrow_svg | safe }}
+      <div>
+        {% for ann_html in v.annotations_html %}
+          <div>✎ {{ ann_html | safe }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</figure>
