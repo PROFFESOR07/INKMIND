@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from inkmind.diagrams.svg_utils import (
-    esc,
     get_diagram_palette,
+    rich_svg_text,
     sketch_rounded_rect,
     svg_header,
     wrap_lines,
@@ -60,18 +60,18 @@ def render_comparison_svg(diagram: Diagram, style: str | None = None) -> tuple[s
         )
         parts.append(
             f'  <rect x="{cx + 8:.1f}" y="{cy + 8:.1f}" width="{col_w - 16:.1f}" height="34" rx="8" fill="{col}" opacity="0.12"/>'
-            f'<text x="{cx + col_w / 2:.1f}" y="{cy + 30:.1f}" text-anchor="middle" font-family="{palette.font_heading}" font-size="18" font-weight="700" fill="{col}">{esc(grp_name)}</text>'
+            f'<text x="{cx + col_w / 2:.1f}" y="{cy + 30:.1f}" text-anchor="middle" font-family="{palette.font_heading}" font-size="18" font-weight="700" fill="{col}">{rich_svg_text(grp_name)}</text>'
         )
         for r_idx, item in enumerate(items):
             iy = cy + 56.0 + r_idx * 54.0
             lines = wrap_lines(item.label, width=32 if col_count <= 2 else 22, max_lines=2)
             for l_idx, ln in enumerate(lines):
                 parts.append(
-                    f'  <text x="{cx + 22:.1f}" y="{iy + 14 + l_idx * 15:.1f}" font-family="{palette.font_body}" font-size="13" font-weight="600" fill="{palette.primary_ink}">• {esc(ln) if l_idx == 0 else "  " + esc(ln)}</text>'
+                    f'  <text x="{cx + 22:.1f}" y="{iy + 14 + l_idx * 15:.1f}" font-family="{palette.font_body}" font-size="13" font-weight="600" fill="{palette.primary_ink}">• {rich_svg_text(ln) if l_idx == 0 else "  " + rich_svg_text(ln)}</text>'
                 )
             if item.sublabel:
                 parts.append(
-                    f'  <text x="{cx + 30:.1f}" y="{iy + 42:.1f}" font-family="{palette.font_body}" font-size="11.5" fill="{palette.subtext_ink}">{esc(item.sublabel[:40])}</text>'
+                    f'  <text x="{cx + 30:.1f}" y="{iy + 42:.1f}" font-family="{palette.font_body}" font-size="11.5" fill="{palette.subtext_ink}">{rich_svg_text(item.sublabel[:40])}</text>'
                 )
 
     parts.append("</svg>")

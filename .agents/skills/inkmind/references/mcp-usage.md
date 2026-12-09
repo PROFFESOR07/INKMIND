@@ -1,6 +1,6 @@
 # MCP Tool Usage & Orchestration (InkMind 2.0)
 
-InkMind exposes **15 typed MCP tools** via `inkmind-mcp` (`stdio`, `sse`, or `streamable-http`).
+InkMind exposes **16 typed MCP tools** via `inkmind-mcp` (`stdio`, `sse`, or `streamable-http`).
 
 ## Complete Tool List
 
@@ -11,7 +11,8 @@ InkMind exposes **15 typed MCP tools** via `inkmind-mcp` (`stdio`, `sse`, or `st
 | `analyse_content` | Identify topics, prerequisites, formulas, relationships, and uncertainties |
 | `generate_notes` | Compose or validate canonical `Notebook` JSON (`structured_notes`) |
 | `create_visual_plan` | Classify visual value (`essential`, `helpful`, `optional`, `none`) and build concept-specific `ImagePrompt`s |
-| `generate_illustration` | Generate concept-specific raster art via configured provider (`openai`, `gemini`, `local_sd`, `local_flux`) or report `pending_no_provider` |
+| `generate_illustration` | Generate concept-specific raster art via configured provider (`openai`, `gemini`, `local_sd`, `local_flux`), or return `compiled_prompt` so host LLMs can generate without an API key |
+| `attach_illustration` | Cache & QC-validate an unlabelled illustration generated natively by the host LLM (ChatGPT, Claude, Gemini) via `image_base64` / `data:` URI or `image_path`, returning `pregenerated_asset_path` |
 | `generate_diagram` | Generate deterministic vector SVGs (`flowchart`, `concept_map`, `mind_map`, `timeline`, `comparison`, `process`, `math_illustration`, `annotated_illustration`) |
 | `render_handwriting` | Render exact text via deterministic baseline/spacing kinematics + `fontTools` SVG glyph paths |
 | `compose_page` | Arrange explanations, illustrations, diagrams, and annotations into `compact`, `descriptive`, or `revision` spreads with `page_flow="continuous"` or `"topic_aligned"` |

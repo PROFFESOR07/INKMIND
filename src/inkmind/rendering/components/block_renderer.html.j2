@@ -2,13 +2,13 @@
   {% set nb = block.payload.notebook %}
   <header class="notebook-cover-card">
     <span class="cover-kicker">{{ nb.subject }} • {{ nb.learner_level.value | replace('_', ' ') | title }} • {{ theme.display_name }} • {{ density | upper }}</span>
-    <h1 class="notebook-title">{{ nb.title }}</h1>
+    <h1 class="notebook-title">{{ nb.title | inkmind_rich }}</h1>
     {% if nb.subtitle %}
-      <p class="notebook-subtitle">{{ nb.subtitle }}</p>
+      <p class="notebook-subtitle">{{ nb.subtitle | inkmind_rich }}</p>
     {% endif %}
     {% if nb.prerequisites and density != "revision" %}
       <div style="font-size: 11.5px; color: var(--ink-muted); margin-bottom: 3px;">
-        <strong>Prerequisites:</strong> {{ nb.prerequisites | join(', ') }}
+        <strong>Prerequisites:</strong> {{ nb.prerequisites | join(', ') | inkmind_rich }}
       </div>
     {% endif %}
     {% if nb.learning_objectives and density != "revision" %}
@@ -16,7 +16,7 @@
         <strong style="font-size: 12px;">Learning Goals</strong>
         <ul>
           {% for obj in nb.learning_objectives %}
-            <li>{{ obj }}</li>
+            <li>{{ obj | inkmind_rich }}</li>
           {% endfor %}
         </ul>
       </div>
@@ -26,24 +26,24 @@
 {% elif block.kind == "chapter_header" %}
   {% set ch = block.payload.chapter %}
   <div class="chapter-banner" id="{{ ch.id }}">
-    <h2>Chapter {{ block.payload.chapter_number }}: {{ ch.title }}</h2>
+    <h2>Chapter {{ block.payload.chapter_number }}: {{ ch.title | inkmind_rich }}</h2>
     {% if ch.overview and density == "descriptive" %}
-      <p class="chapter-overview">{{ ch.overview }}</p>
+      <p class="chapter-overview">{{ ch.overview | inkmind_rich }}</p>
     {% endif %}
   </div>
 
 {% elif block.kind == "section_header" %}
   {% set sec = block.payload.section %}
   <div class="section-header-block" id="{{ sec.id }}">
-    <h3 class="section-heading heading-{{ theme.heading_style }}">{{ sec.heading }}</h3>
+    <h3 class="section-heading heading-{{ theme.heading_style }}">{{ sec.heading | inkmind_rich }}</h3>
     {% if block.payload.heading_underline_svg %}
       {{ block.payload.heading_underline_svg | safe }}
     {% endif %}
     {% if sec.learning_objective and density == "descriptive" %}
-      <p class="section-objective">🎯 {{ sec.learning_objective }}</p>
+      <p class="section-objective">🎯 {{ sec.learning_objective | inkmind_rich }}</p>
     {% endif %}
     {% if sec.intro %}
-      <p style="margin: 2px 0 0 0;">{{ sec.intro }}</p>
+      <p style="margin: 2px 0 0 0;">{{ sec.intro | inkmind_rich }}</p>
     {% endif %}
   </div>
 
@@ -76,7 +76,7 @@
                 {% for rel in c.relationships %}
                   <li>
                     <span class="tag-pill">{{ rel.relationship | replace('_', ' ') }}</span>
-                    <strong>{{ rel.target }}</strong> — {{ rel.explanation }}
+                    <strong>{{ rel.target | inkmind_rich }}</strong> — {{ rel.explanation | inkmind_rich }}
                   </li>
                 {% endfor %}
               </ul>
@@ -86,13 +86,13 @@
                 <strong>Watch out:</strong>
                 <ul class="rel-list">
                   {% for m in c.memory_anchors.common_misconceptions %}
-                    <li>{{ m }}</li>
+                    <li>{{ m | inkmind_rich }}</li>
                   {% endfor %}
                 </ul>
               </div>
             {% endif %}
             {% if c.key_takeaway %}
-              <div class="takeaway-banner">★ {{ c.key_takeaway }}</div>
+              <div class="takeaway-banner">★ {{ c.key_takeaway | inkmind_rich }}</div>
             {% endif %}
           </aside>
         {% endif %}
@@ -134,7 +134,7 @@
         {% for rel in c.relationships %}
           <li>
             <span class="tag-pill">{{ rel.relationship | replace('_', ' ') }}</span>
-            <strong>{{ rel.target }}</strong> — {{ rel.explanation }}
+            <strong>{{ rel.target | inkmind_rich }}</strong> — {{ rel.explanation | inkmind_rich }}
           </li>
         {% endfor %}
       </ul>
@@ -144,7 +144,7 @@
         <strong>Watch out:</strong>
         <ul class="rel-list">
           {% for m in c.memory_anchors.common_misconceptions %}
-            <li>{{ m }}</li>
+            <li>{{ m | inkmind_rich }}</li>
           {% endfor %}
         </ul>
       </div>
@@ -152,12 +152,12 @@
     {% if c.memory_anchors and c.memory_anchors.confused_terms %}
       <div style="margin-top: 3px;">
         {% for ct in c.memory_anchors.confused_terms %}
-          <div><strong>{{ ct.term_a }} vs {{ ct.term_b }}:</strong> {{ ct.distinction }}</div>
+          <div><strong>{{ ct.term_a | inkmind_rich }} vs {{ ct.term_b | inkmind_rich }}:</strong> {{ ct.distinction | inkmind_rich }}</div>
         {% endfor %}
       </div>
     {% endif %}
     {% if c.key_takeaway %}
-      <div class="takeaway-banner">★ {{ c.key_takeaway }}</div>
+      <div class="takeaway-banner">★ {{ c.key_takeaway | inkmind_rich }}</div>
     {% endif %}
   </aside>
 
@@ -177,7 +177,7 @@
       <h3>Quick Glossary</h3>
       <ul class="rel-list">
         {% for term, desc in nb.glossary.items() %}
-          <li><strong>{{ term }}:</strong> {{ desc }}</li>
+          <li><strong>{{ term | inkmind_rich }}:</strong> {{ desc | inkmind_rich }}</li>
         {% endfor %}
       </ul>
     {% endif %}
@@ -193,7 +193,7 @@
       <h3 style="margin-top: 6px;">Notes &amp; Limitations</h3>
       <ul class="rel-list">
         {% for u in nb.uncertainties %}
-          <li>{{ u }}</li>
+          <li>{{ u | inkmind_rich }}</li>
         {% endfor %}
       </ul>
     {% endif %}

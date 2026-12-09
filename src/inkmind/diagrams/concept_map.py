@@ -5,9 +5,9 @@ from __future__ import annotations
 from collections import defaultdict, deque
 
 from inkmind.diagrams.svg_utils import (
-    esc,
     get_diagram_palette,
     render_centered_text,
+    rich_svg_text,
     sketch_rounded_rect,
     svg_header,
     wrap_lines,
@@ -24,7 +24,7 @@ def render_concept_map_svg(diagram: Diagram, style: str | None = None) -> tuple[
     if not nodes:
         width, height = 640, 200
         svg = svg_header(width, height, diagram.title, palette)
-        svg += f'\n  <text x="320" y="120" text-anchor="middle" font-family="{palette.font_body}" font-size="16" fill="{palette.subtext_ink}">{esc(diagram.concept)}</text>\n</svg>'
+        svg += f'\n  <text x="320" y="120" text-anchor="middle" font-family="{palette.font_body}" font-size="16" fill="{palette.subtext_ink}">{rich_svg_text(diagram.concept)}</text>\n</svg>'
         return svg, width, height
 
     # Assign hierarchical tiers via BFS from nodes with indegree 0
@@ -113,7 +113,7 @@ def render_concept_map_svg(diagram: Diagram, style: str | None = None) -> tuple[
             parts.append(
                 f'  <rect x="{lx - pill_w/2:.1f}" y="{ly - 10:.1f}" width="{pill_w:.1f}" height="18" rx="6" '
                 f'fill="{palette.background}" stroke="{palette.paper_line}" stroke-width="1"/>'
-                f'<text x="{lx:.1f}" y="{ly + 3:.1f}" text-anchor="middle" font-family="{palette.font_body}" font-size="11.5" fill="{stroke_col}">{esc(lbl)}</text>'
+                f'<text x="{lx:.1f}" y="{ly + 3:.1f}" text-anchor="middle" font-family="{palette.font_body}" font-size="11.5" fill="{stroke_col}">{rich_svg_text(lbl)}</text>'
             )
 
     for n in nodes:
@@ -149,7 +149,7 @@ def render_concept_map_svg(diagram: Diagram, style: str | None = None) -> tuple[
         if n.sublabel:
             parts.append(
                 f'  <text x="{x + box_w / 2.0:.1f}" y="{y + box_h - 8:.1f}" text-anchor="middle" '
-                f'font-family="{palette.font_body}" font-size="10.5" fill="{palette.subtext_ink}">{esc(n.sublabel[:24])}</text>'
+                f'font-family="{palette.font_body}" font-size="10.5" fill="{palette.subtext_ink}">{rich_svg_text(n.sublabel[:24])}</text>'
             )
 
     parts.append("</svg>")

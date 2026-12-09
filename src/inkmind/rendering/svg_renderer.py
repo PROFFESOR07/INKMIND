@@ -8,11 +8,11 @@ import textwrap
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from inkmind.diagrams.svg_utils import esc, sketch_rounded_rect
+from inkmind.diagrams.svg_utils import esc, rich_svg_text, sketch_rounded_rect
 from inkmind.exceptions import RenderError
 from inkmind.handwriting.glyph_svg import render_text_as_handwriting_svg_paths
 from inkmind.handwriting.profiles import resolve_handwriting_style
-from inkmind.rendering.math_renderer import latex_to_unicode
+from inkmind.rendering.math_renderer import format_rich_text_svg, latex_to_unicode
 from inkmind.rendering.pagination import MM_TO_PX, PageBlock, RenderedPage, paginate_notebook
 from inkmind.rendering.themes import ThemeSpec, resolve_theme
 from inkmind.schemas.notebook import Notebook
@@ -75,7 +75,7 @@ def _draw_visual_plate_svg(
         )
     )
     annotation_layer.append(
-        f'    <text x="{x + 10:.1f}" y="{y + 20:.1f}" font-family="{font_h}" font-size="15" font-weight="700" fill="{theme.primary_ink}">{esc(str(visual.get("subject", ""))[:44])}</text>'
+        f'    <text x="{x + 10:.1f}" y="{y + 20:.1f}" font-family="{font_h}" font-size="15" font-weight="700" fill="{theme.primary_ink}">{rich_svg_text(str(visual.get("subject", ""))[:44])}</text>'
     )
 
     data_uri = _raster_data_uri(visual.get("file_path")) or visual.get("img_src")
@@ -95,19 +95,19 @@ def _draw_visual_plate_svg(
         err = str(visual.get("error_reason") or "No image provider configured")
         for idx_l, ln in enumerate(_wrap(err, max(24, int((w - 36) / 6.2)))[:3]):
             annotation_layer.append(
-                f'    <text x="{x + 18:.1f}" y="{img_y + 40 + idx_l * 14:.1f}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">{esc(ln)}</text>'
+                f'    <text x="{x + 18:.1f}" y="{img_y + 40 + idx_l * 14:.1f}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">{rich_svg_text(ln)}</text>'
             )
 
     labels = visual.get("labels") or []
     if labels:
         lbl_str = " • ".join(str(lbl) for lbl in labels[:4])
         annotation_layer.append(
-            f'    <text x="{x + 10:.1f}" y="{y + box_h - 24:.1f}" font-family="{font_b}" font-size="11" font-weight="700" fill="{theme.accent_primary}">Labels: {esc(lbl_str[:62])}</text>'
+            f'    <text x="{x + 10:.1f}" y="{y + box_h - 24:.1f}" font-family="{font_b}" font-size="11" font-weight="700" fill="{theme.accent_primary}">Labels: {rich_svg_text(lbl_str[:62])}</text>'
         )
     anns = visual.get("annotations") or []
     if anns:
         annotation_layer.append(
-            f'    <text x="{x + 10:.1f}" y="{y + box_h - 8:.1f}" font-family="{font_h}" font-size="12.5" fill="{theme.accent_secondary}">✎ {esc(str(anns[0])[:62])}</text>'
+            f'    <text x="{x + 10:.1f}" y="{y + box_h - 8:.1f}" font-family="{font_h}" font-size="12.5" fill="{theme.accent_secondary}">✎ {rich_svg_text(str(anns[0])[:62])}</text>'
         )
 
     return box_h
@@ -147,19 +147,19 @@ def _draw_single_block_svg(
             f'    <line x1="{x:.1f}" y1="{y + 4:.1f}" x2="{x:.1f}" y2="{y + box_h - 4:.1f}" stroke="{theme.accent_primary}" stroke-width="2.4" stroke-dasharray="5 3"/>'
         )
         text_layer.append(
-            f'    <text x="{x + 10:.1f}" y="{y + 20:.1f}" font-family="{font_h}" font-size="18" font-weight="700" fill="{theme.accent_primary}">{esc(title_str)}</text>'
+            f'    <text x="{x + 10:.1f}" y="{y + 20:.1f}" font-family="{font_h}" font-size="18" font-weight="700" fill="{theme.accent_primary}">{rich_svg_text(title_str)}</text>'
         )
         ty = y + 38.0
         for ln in def_lines:
             if ty < y + box_h - 4:
                 text_layer.append(
-                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="12" font-weight="700" fill="{theme.primary_ink}">{esc(ln)}</text>'
+                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="12" font-weight="700" fill="{theme.primary_ink}">{rich_svg_text(ln)}</text>'
                 )
                 ty += 16.0
         for ln in expl_lines:
             if ty < y + box_h - 4:
                 text_layer.append(
-                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="12" fill="{theme.primary_ink}">{esc(ln)}</text>'
+                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="12" fill="{theme.primary_ink}">{rich_svg_text(ln)}</text>'
                 )
                 ty += 16.0
         return box_h + 8.0
@@ -176,14 +176,14 @@ def _draw_single_block_svg(
             )
         )
         text_layer.append(
-            f'    <text x="{x + 10:.1f}" y="{y + 17:.1f}" font-family="{font_m}" font-size="10" fill="{theme.accent_primary}">{esc((f.name or "FORMULA").upper()[:36])}</text>'
+            f'    <text x="{x + 10:.1f}" y="{y + 17:.1f}" font-family="{font_m}" font-size="10" fill="{theme.accent_primary}">{rich_svg_text((f.name or "FORMULA").upper()[:36])}</text>'
         )
         text_layer.append(
-            f'    <text x="{x + w / 2:.1f}" y="{y + 40:.1f}" text-anchor="middle" font-family="{font_m}" font-size="13" font-weight="700" fill="{theme.primary_ink}">{esc(rendered_math[:max(24, wrap_chars - 4)])}</text>'
+            f'    <text x="{x + w / 2:.1f}" y="{y + 40:.1f}" text-anchor="middle" font-family="{font_m}" font-size="13" font-weight="700" fill="{theme.primary_ink}">{format_rich_text_svg(rendered_math[:max(24, wrap_chars - 4)])}</text>'
         )
         if var_items and box_h >= 68:
             text_layer.append(
-                f'    <text x="{x + 10:.1f}" y="{y + 62:.1f}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">{esc(" | ".join(var_items)[:wrap_chars])}</text>'
+                f'    <text x="{x + 10:.1f}" y="{y + 62:.1f}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">{rich_svg_text(" | ".join(var_items)[:wrap_chars])}</text>'
             )
         return box_h + 8.0
 
@@ -201,12 +201,12 @@ def _draw_single_block_svg(
         for ln in alines:
             if ty < y + box_h - 4:
                 text_layer.append(
-                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.primary_ink}">{esc(ln)}</text>'
+                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.primary_ink}">{rich_svg_text(ln)}</text>'
                 )
                 ty += 15.5
         if a.limitations and ty < y + box_h - 3:
             text_layer.append(
-                f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">Limit: {esc(a.limitations[:wrap_chars - 7])}</text>'
+                f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">Limit: {rich_svg_text(a.limitations[:wrap_chars - 7])}</text>'
             )
         return box_h + 8.0
 
@@ -222,18 +222,18 @@ def _draw_single_block_svg(
             )
         )
         text_layer.append(
-            f'    <text x="{x + 10:.1f}" y="{y + 20:.1f}" font-family="{font_h}" font-size="15.5" font-weight="700" fill="{theme.accent_secondary}">Example: {esc((ex.title or ex.kind.value)[:38])}</text>'
+            f'    <text x="{x + 10:.1f}" y="{y + 20:.1f}" font-family="{font_h}" font-size="15.5" font-weight="700" fill="{theme.accent_secondary}">Example: {rich_svg_text((ex.title or ex.kind.value)[:38])}</text>'
         )
         ty = y + 36.0
         for ln in ex_lines + step_lines:
             if ty < y + box_h - 6:
                 text_layer.append(
-                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.primary_ink}">{esc(ln[:wrap_chars])}</text>'
+                    f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.primary_ink}">{rich_svg_text(ln[:wrap_chars])}</text>'
                 )
                 ty += 15.5
         if ex.result and ty < y + box_h - 4:
             text_layer.append(
-                f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" font-weight="700" fill="{theme.accent_secondary}">⇒ {esc(ex.result[:wrap_chars - 3])}</text>'
+                f'    <text x="{x + 10:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" font-weight="700" fill="{theme.accent_secondary}">⇒ {rich_svg_text(ex.result[:wrap_chars - 3])}</text>'
             )
         return box_h + 8.0
 
@@ -250,7 +250,7 @@ def _draw_single_block_svg(
         for ln in lines:
             if ty < y + box_h - 3:
                 text_layer.append(
-                    f'    <text x="{x + 9:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11" fill="{theme.primary_ink}">{esc(ln[:wrap_chars])}</text>'
+                    f'    <text x="{x + 9:.1f}" y="{ty:.1f}" font-family="{font_b}" font-size="11" fill="{theme.primary_ink}">{rich_svg_text(ln[:wrap_chars])}</text>'
                 )
                 ty += 15.5
         return box_h + 6.0
@@ -302,10 +302,10 @@ def _render_single_svg_page(
 
     # Header & Footer
     text_layer.append(
-        f'    <text x="{pad_l}" y="{pad_t}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">InkMind • {esc(notebook.title)}</text>'
+        f'    <text x="{pad_l}" y="{pad_t}" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">InkMind • {rich_svg_text(notebook.title)}</text>'
     )
     text_layer.append(
-        f'    <text x="{w - pad_r}" y="{pad_t}" text-anchor="end" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">{esc(page.section_heading or page.chapter_title or notebook.subject)}</text>'
+        f'    <text x="{w - pad_r}" y="{pad_t}" text-anchor="end" font-family="{font_b}" font-size="10.5" fill="{theme.muted_ink}">{rich_svg_text(page.section_heading or page.chapter_title or notebook.subject)}</text>'
     )
     annotation_layer.append(
         f'    <line x1="{pad_l}" y1="{pad_t + 7}" x2="{w - pad_r}" y2="{pad_t + 7}" stroke="{theme.paper_line}" stroke-width="1" stroke-dasharray="4 3"/>'
@@ -355,7 +355,7 @@ def _render_single_svg_page(
             for obj in (nb.learning_objectives[:3] if density != ContentDensity.REVISION else []):
                 if oy < max_y - 10:
                     text_layer.append(
-                        f'    <text x="{pad_l + 8}" y="{oy:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.muted_ink}">• {esc(obj[:wrap_chars - 2])}</text>'
+                        f'    <text x="{pad_l + 8}" y="{oy:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.muted_ink}">• {rich_svg_text(obj[:wrap_chars - 2])}</text>'
                     )
                     oy += 16
             annotation_layer.append(
@@ -367,14 +367,14 @@ def _render_single_svg_page(
             ch = blk.payload["chapter"]
             annotation_layer.append(f'    <rect x="{pad_l}" y="{y}" width="3.5" height="28" fill="{theme.accent_primary}"/>')
             text_layer.append(
-                f'    <text x="{pad_l + 12}" y="{y + 21}" font-family="{font_h}" font-size="21" font-weight="700" fill="{theme.primary_ink}">Chapter {blk.payload["chapter_number"]}: {esc(ch.title[:54])}</text>'
+                f'    <text x="{pad_l + 12}" y="{y + 21}" font-family="{font_h}" font-size="21" font-weight="700" fill="{theme.primary_ink}">Chapter {blk.payload["chapter_number"]}: {rich_svg_text(ch.title[:54])}</text>'
             )
             y += 36
 
         elif blk.kind == "section_header":
             sec = blk.payload["section"]
             text_layer.append(
-                f'    <text x="{pad_l}" y="{y + 20}" font-family="{font_h}" font-size="19" font-weight="700" fill="{theme.accent_primary}">{esc(sec.heading[:62])}</text>'
+                f'    <text x="{pad_l}" y="{y + 20}" font-family="{font_h}" font-size="19" font-weight="700" fill="{theme.accent_primary}">{rich_svg_text(sec.heading[:62])}</text>'
             )
             annotation_layer.append(
                 f'    <path d="M {pad_l},{y + 25:.1f} Q {pad_l + min(220, len(sec.heading) * 5):.1f},{y + 27:.1f} {pad_l + min(content_w, len(sec.heading) * 10 + 18):.1f},{y + 24:.1f}" fill="none" stroke="{theme.accent_primary}" stroke-width="1.8"/>'
@@ -504,7 +504,7 @@ def _render_single_svg_page(
             for ln in rel_lines:
                 if ty < y + box_h:
                     text_layer.append(
-                        f'    <text x="{pad_l + 10}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.primary_ink}">{esc(ln[:wrap_chars])}</text>'
+                        f'    <text x="{pad_l + 10}" y="{ty:.1f}" font-family="{font_b}" font-size="11.5" fill="{theme.primary_ink}">{rich_svg_text(ln[:wrap_chars])}</text>'
                     )
                     ty += 16
             y += box_h + 8
@@ -529,7 +529,7 @@ def _render_single_svg_page(
                 y += draw_h + 12
                 if diag.caption and y < max_y - 10:
                     text_layer.append(
-                        f'    <text x="{pad_l + content_w / 2:.1f}" y="{y:.1f}" text-anchor="middle" font-family="{font_b}" font-size="11" fill="{theme.muted_ink}">{esc(diag.caption[:wrap_chars])}</text>'
+                        f'    <text x="{pad_l + content_w / 2:.1f}" y="{y:.1f}" text-anchor="middle" font-family="{font_b}" font-size="11" fill="{theme.muted_ink}">{rich_svg_text(diag.caption[:wrap_chars])}</text>'
                     )
                     y += 14
 
@@ -544,19 +544,19 @@ def _render_single_svg_page(
                 )
             )
             text_layer.append(
-                f'    <text x="{pad_l + 10}" y="{y + 18}" font-family="{font_h}" font-size="15.5" font-weight="700" fill="{theme.accent_primary}">{esc(tbl.title)}</text>'
+                f'    <text x="{pad_l + 10}" y="{y + 18}" font-family="{font_h}" font-size="15.5" font-weight="700" fill="{theme.accent_primary}">{rich_svg_text(tbl.title)}</text>'
             )
             col_w = (content_w - 20) / max(1, len(tbl.headers))
             ty = y + 36
             for c_idx, hdr in enumerate(tbl.headers):
                 text_layer.append(
-                    f'    <text x="{pad_l + 10 + c_idx * col_w:.1f}" y="{ty}" font-family="{font_b}" font-size="11.5" font-weight="700" fill="{theme.primary_ink}">{esc(hdr[:22])}</text>'
+                    f'    <text x="{pad_l + 10 + c_idx * col_w:.1f}" y="{ty}" font-family="{font_b}" font-size="11.5" font-weight="700" fill="{theme.primary_ink}">{rich_svg_text(hdr[:22])}</text>'
                 )
             ty += 18
             for row in tbl.rows[:row_count]:
                 for c_idx, cell in enumerate(row[: len(tbl.headers)]):
                     text_layer.append(
-                        f'    <text x="{pad_l + 10 + c_idx * col_w:.1f}" y="{ty}" font-family="{font_b}" font-size="11" fill="{theme.muted_ink}">{esc(cell[:24])}</text>'
+                        f'    <text x="{pad_l + 10 + c_idx * col_w:.1f}" y="{ty}" font-family="{font_b}" font-size="11" fill="{theme.muted_ink}">{rich_svg_text(cell[:24])}</text>'
                     )
                 ty += 18
             y += box_h + 8
@@ -574,7 +574,7 @@ def _render_single_svg_page(
             for note in notes[:3]:
                 if ty < y + box_h - 4:
                     text_layer.append(
-                        f'    <text x="{pad_l + 12}" y="{ty:.1f}" font-family="{font_h}" font-size="13.5" fill="{theme.primary_ink}">📌 {esc(note[:wrap_chars])}</text>'
+                        f'    <text x="{pad_l + 12}" y="{ty:.1f}" font-family="{font_h}" font-size="13.5" fill="{theme.primary_ink}">📌 {rich_svg_text(note[:wrap_chars])}</text>'
                     )
                     ty += 16
             y += box_h + 8
@@ -590,7 +590,7 @@ def _render_single_svg_page(
             for it in items:
                 if ty < y + box_h:
                     text_layer.append(
-                        f'    <text x="{pad_l + 8}" y="{ty:.1f}" font-family="{font_b}" font-size="11" fill="{theme.primary_ink}">• {esc(it[:wrap_chars])}</text>'
+                        f'    <text x="{pad_l + 8}" y="{ty:.1f}" font-family="{font_b}" font-size="11" fill="{theme.primary_ink}">• {rich_svg_text(it[:wrap_chars])}</text>'
                     )
                     ty += 15
             y += box_h + 8

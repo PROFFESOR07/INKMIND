@@ -8,6 +8,7 @@ import re
 
 from inkmind.handwriting.glyph_svg import render_text_as_handwriting_svg_paths
 from inkmind.handwriting.synthesis_backend import HttpSynthesisBackend, select_handwriting_backend
+from inkmind.rich_text import format_rich_text_html, tokenize_rich_text_units
 from inkmind.schemas.visual import HandwritingBackendType, HandwritingStyle
 
 
@@ -117,7 +118,7 @@ def apply_sentence_kinematics_html(
 
     backend = select_handwriting_backend(style)
     if backend == HandwritingBackendType.FONT_ONLY.value:
-        return html.escape(text)
+        return format_rich_text_html(text)
 
     if backend == HandwritingBackendType.EXTERNAL_SYNTHESIS.value and style.synthesis_endpoint:
         try:
@@ -129,8 +130,8 @@ def apply_sentence_kinematics_html(
 
     terms_lower = {t.lower().strip() for t in (highlight_terms or []) if len(t.strip()) >= 3}
 
-    # Split into words keeping whitespace separation clean for PDF text extractors
-    tokens = re.split(r"(\s+)", text.strip())
+    # Split into intact rich-text units keeping whitespace separation clean for PDF text extractors
+    tokens = tokenize_rich_text_units(text.strip())
     out: list[str] = []
     word_idx = 0
 
@@ -142,7 +143,7 @@ def apply_sentence_kinematics_html(
             continue
 
         word_idx += 1
-        escaped = html.escape(tok)
+        escaped = format_rich_text_html(tok)
         clean_word = re.sub(r"[^a-z0-9-]", "", tok.lower())
 
         is_highlighted = bool(clean_word and any(clean_word == t or (len(t) > 4 and t in clean_word) for t in terms_lower))

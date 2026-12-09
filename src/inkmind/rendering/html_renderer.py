@@ -5,10 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 from inkmind.exceptions import RenderError
 from inkmind.handwriting.profiles import resolve_handwriting_style
-from inkmind.rendering.math_renderer import load_katex_inline_assets
+from inkmind.rendering.math_renderer import format_rich_text_html, load_katex_inline_assets
 from inkmind.rendering.pagination import RenderedPage, paginate_notebook
 from inkmind.rendering.themes import build_font_face_css, resolve_theme
 from inkmind.schemas.notebook import Notebook
@@ -19,12 +20,14 @@ STYLES_DIR = RENDERING_DIR / "styles"
 
 
 def _jinja_env() -> Environment:
-    return Environment(
+    env = Environment(
         loader=FileSystemLoader(str(RENDERING_DIR)),
         autoescape=select_autoescape(["html", "xml"]),
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["inkmind_rich"] = lambda val: Markup(format_rich_text_html("" if val is None else str(val)))
+    return env
 
 
 def render_html(

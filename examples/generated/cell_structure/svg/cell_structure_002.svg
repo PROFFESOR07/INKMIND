@@ -108,7 +108,7 @@
     <text x="67.0" y="220.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="12" fill="#1C2B2D">by ATP generated along folded mitochondrial cristae.</text>
     <text x="67.0" y="272.0" font-family="'JetBrains Mono', 'JetBrains Mono', monospace" font-size="10" fill="#0F766E">AEROBIC RESPIRATION SUMMARY</text>
     <text x="226.0" y="295.0" text-anchor="middle" font-family="'JetBrains Mono', 'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#1C2B2D">C6H12O6 + 6 O2 -&gt; 6 CO2 + 6 H2O + ~30-32 A</text>
-    <text x="67.0" y="317.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#4B5D5F">C6H12O6: Glucose fuel oxidized via glycolysis </text>
+    <text x="67.0" y="317.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="10.5" fill="#4B5D5F">C<tspan baseline-shift="sub" font-size="72%">6</tspan>H<tspan baseline-shift="sub" font-size="72%">12</tspan>O<tspan baseline-shift="sub" font-size="72%">6</tspan>: Glucose fuel oxidized via glycol</text>
     <text x="416.0" y="273.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11" fill="#1C2B2D">★ Proteins flow Rough ER → Transport Vesicle →</text>
     <text x="67" y="355.0" font-family="'Caveat', 'Caveat', cursive, sans-serif" font-size="15.5" font-weight="700" fill="#0F766E">Prokaryotic vs. Eukaryotic Cell Organization</text>
     <text x="67.0" y="373.0" font-family="'Patrick Hand', 'Patrick Hand', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#1C2B2D">Feature</text>

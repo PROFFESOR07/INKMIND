@@ -1,11 +1,11 @@
 {% set tbl = block.payload.table %}
 <div class="comparison-card searchable-block">
-  <strong style="font-family: var(--font-heading); font-size: 17px;">{{ tbl.title }}</strong>
+  <strong style="font-family: var(--font-heading); font-size: 17px;">{{ tbl.title | inkmind_rich }}</strong>
   <table>
     <thead>
       <tr>
         {% for h in tbl.headers %}
-          <th>{{ h }}</th>
+          <th>{{ h | inkmind_rich }}</th>
         {% endfor %}
       </tr>
     </thead>
@@ -13,13 +13,13 @@
       {% for row in tbl.rows %}
         <tr>
           {% for cell in row %}
-            <td>{{ cell }}</td>
+            <td>{{ cell | inkmind_rich }}</td>
           {% endfor %}
         </tr>
       {% endfor %}
     </tbody>
   </table>
   {% if tbl.caption %}
-    <div style="margin-top: 4px; font-size: 11.5px; color: var(--ink-muted);">{{ tbl.caption }}</div>
+    <div style="margin-top: 4px; font-size: 11.5px; color: var(--ink-muted);">{{ tbl.caption | inkmind_rich }}</div>
   {% endif %}
 </div>

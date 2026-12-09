@@ -7,6 +7,8 @@ import html
 import textwrap
 from dataclasses import dataclass
 
+from inkmind.rich_text import format_rich_text_svg
+
 
 @dataclass(frozen=True)
 class DiagramPalette:
@@ -107,8 +109,13 @@ def get_diagram_palette(style: str | None = None) -> DiagramPalette:
 
 
 def esc(text: str) -> str:
-    """XML/SVG-escape text cleanly."""
+    """XML/SVG-escape text cleanly for XML attributes."""
     return html.escape(str(text), quote=True)
+
+
+def rich_svg_text(text: str) -> str:
+    """Format subscripts (`_`), superscripts (`^`), and inline TeX as SVG `<tspan>` tags."""
+    return format_rich_text_svg(str(text))
 
 
 def wrap_lines(text: str, width: int = 22, max_lines: int = 3) -> list[str]:
@@ -185,7 +192,7 @@ def svg_header(width: int, height: int, title: str, palette: DiagramPalette) -> 
     </marker>
   </defs>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="12" fill="{palette.background}" stroke="{palette.paper_line}" stroke-width="1.5"/>
-  <text x="24" y="34" font-family="{palette.font_heading}" font-size="22" font-weight="700" fill="{palette.primary_ink}">{esc(title)}</text>
+  <text x="24" y="34" font-family="{palette.font_heading}" font-size="22" font-weight="700" fill="{palette.primary_ink}">{rich_svg_text(title)}</text>
   <line x1="24" y1="44" x2="{width - 24}" y2="44" stroke="{palette.paper_line}" stroke-width="1.2" stroke-dasharray="5 4"/>'''
 
 
@@ -207,6 +214,6 @@ def render_centered_text(
         y = start_y + idx * line_height
         parts.append(
             f'<text x="{cx:.1f}" y="{y:.1f}" text-anchor="middle" '
-            f'font-family="{font_family}" font-size="{font_size}" font-weight="{font_weight}" fill="{fill}">{esc(line)}</text>'
+            f'font-family="{font_family}" font-size="{font_size}" font-weight="{font_weight}" fill="{fill}">{rich_svg_text(line)}</text>'
         )
     return "\n  ".join(parts)

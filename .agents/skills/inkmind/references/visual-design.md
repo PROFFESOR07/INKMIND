@@ -19,3 +19,9 @@ InkMind 2.0 separates three independent visual engines: **Authentic Handwriting*
 - **`compact` (Default):** Efficient paper utilization (~80–90% page fill), two-column `spread_pair` (`explanation` + `beside_explanation` visual plate), paired formula/analogy grids, minimal blank half-pages.
 - **`descriptive`:** Deeper teaching spread, larger `16:9` / `below_explanation` illustrations, expanded step-by-step worked examples, and wider breathing room.
 - **`revision`:** High-density last-minute recall sheet (definitions, formulas, comparisons, memory anchors).
+
+## Typography, Subscripts & Superscripts
+
+- Render full multi-term math inside `Formula.latex` (typeset by bundled KaTeX).
+- Never render raw literal `_` or `^` characters for chemical/math indices or exponents inside prose, variable pills, tables, or diagram labels. Write clean Unicode (`H₂O`, `r²`, `θₜ`) or valid script notation (`H_2O`, `r^2`, `x_{t+1}`, `$\theta_t$`), which InkMind automatically converts to native HTML `<sub>`/`<sup>` and SVG `<tspan>` baseline-shifted glyphs.
+- Wrap `snake_case` code identifiers in backticks (e.g., `` `learning_rate` ``) so underscores stay literal code.

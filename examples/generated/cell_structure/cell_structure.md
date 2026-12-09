@@ -43,7 +43,7 @@ Unlike prokaryotes, animal cells house linear chromosomes in a double-membraned 
 
 > **Key Takeaway:** Internal membranes beat surface-to-volume bottlenecks and prevent chemical cross-talk.
 
-> *Margin Note:* Remember r³ vs r²: internal folds multiply reaction surface!
+> *Margin Note:* Remember r^3 vs r^2: internal folds multiply reaction surface!
 
 ### 2. Energy Conversion & Secretory Protein Flow
 
@@ -64,8 +64,8 @@ $$
 $$
 
 Variables:
-- `C6H12O6`: Glucose fuel oxidized via glycolysis + TCA cycle
-- `O2`: Terminal electron acceptor on inner mitochondrial membrane
+- `C_6H_{12}O_6`: Glucose fuel oxidized via glycolysis + TCA cycle
+- `O_2`: Terminal electron acceptor on inner mitochondrial membrane
 - `ATP`: Energy currency driving active transport & protein folding
 
 > **Key Takeaway:** Proteins flow Rough ER → Transport Vesicle → Golgi → Destination, fueled by cristae ATP.

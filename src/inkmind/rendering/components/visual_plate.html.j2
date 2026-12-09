@@ -1,7 +1,7 @@
 {% set v = visual_data %}
 <figure class="visual-plate searchable-block" data-concept-id="{{ v.concept_id }}" style="margin: 0;">
   <div class="visual-plate-header">
-    <span class="visual-plate-title">{{ v.subject }}</span>
+    <span class="visual-plate-title">{{ v.subject | inkmind_rich }}</span>
     <span class="tag-pill">{{ v.style | replace('_', ' ') }}</span>
   </div>
 

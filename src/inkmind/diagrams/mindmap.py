@@ -5,9 +5,9 @@ from __future__ import annotations
 import math
 
 from inkmind.diagrams.svg_utils import (
-    esc,
     get_diagram_palette,
     render_centered_text,
+    rich_svg_text,
     sketch_rounded_rect,
     svg_header,
     wrap_lines,
@@ -86,7 +86,7 @@ def render_mindmap_svg(diagram: Diagram, style: str | None = None) -> tuple[str,
         if node.sublabel:
             parts.append(
                 f'  <text x="{bx + node_w / 2.0:.1f}" y="{by + node_h - 8:.1f}" text-anchor="middle" '
-                f'font-family="{palette.font_body}" font-size="11" fill="{palette.subtext_ink}">{esc(node.sublabel[:22])}</text>'
+                f'font-family="{palette.font_body}" font-size="11" fill="{palette.subtext_ink}">{rich_svg_text(node.sublabel[:22])}</text>'
             )
 
     # Central topic hub drawn last so branch ends tuck cleanly behind it

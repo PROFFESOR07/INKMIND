@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from inkmind.diagrams.svg_utils import (
-    esc,
     get_diagram_palette,
     render_centered_text,
+    rich_svg_text,
     sketch_rounded_rect,
     svg_header,
     wrap_lines,
@@ -20,7 +20,7 @@ def render_flowchart_svg(diagram: Diagram, style: str | None = None) -> tuple[st
     if not nodes:
         width, height = 640, 200
         svg = svg_header(width, height, diagram.title, palette)
-        svg += f'\n  <text x="320" y="120" text-anchor="middle" font-family="{palette.font_body}" font-size="16" fill="{palette.subtext_ink}">{esc(diagram.concept)}</text>\n</svg>'
+        svg += f'\n  <text x="320" y="120" text-anchor="middle" font-family="{palette.font_body}" font-size="16" fill="{palette.subtext_ink}">{rich_svg_text(diagram.concept)}</text>\n</svg>'
         return svg, width, height
 
     cols = min(4, max(1, len(nodes)))
@@ -89,7 +89,7 @@ def render_flowchart_svg(diagram: Diagram, style: str | None = None) -> tuple[st
         if label:
             parts.append(
                 f'  <rect x="{lx - 38:.1f}" y="{ly - 11:.1f}" width="76" height="17" rx="5" fill="{palette.background}"/>'
-                f'<text x="{lx:.1f}" y="{ly + 1:.1f}" text-anchor="middle" font-family="{palette.font_body}" font-size="11.5" fill="{palette.accent_primary}">{esc(label[:18])}</text>'
+                f'<text x="{lx:.1f}" y="{ly + 1:.1f}" text-anchor="middle" font-family="{palette.font_body}" font-size="11.5" fill="{palette.accent_primary}">{rich_svg_text(label[:18])}</text>'
             )
 
     # Draw nodes
@@ -140,7 +140,7 @@ def render_flowchart_svg(diagram: Diagram, style: str | None = None) -> tuple[st
         if node.sublabel:
             parts.append(
                 f'  <text x="{cx:.1f}" y="{y + box_h - 10:.1f}" text-anchor="middle" '
-                f'font-family="{palette.font_mono}" font-size="10.5" fill="{palette.subtext_ink}">{esc(node.sublabel[:22])}</text>'
+                f'font-family="{palette.font_mono}" font-size="10.5" fill="{palette.subtext_ink}">{rich_svg_text(node.sublabel[:22])}</text>'
             )
 
     parts.append("</svg>")

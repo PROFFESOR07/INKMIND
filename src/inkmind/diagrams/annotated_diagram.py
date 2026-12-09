@@ -5,9 +5,9 @@ from __future__ import annotations
 import math
 
 from inkmind.diagrams.svg_utils import (
-    esc,
     get_diagram_palette,
     render_centered_text,
+    rich_svg_text,
     sketch_rounded_rect,
     svg_header,
     wrap_lines,
@@ -286,7 +286,7 @@ def render_annotated_or_math_svg(diagram: Diagram, style: str | None = None) -> 
         if node.sublabel:
             parts.append(
                 f'  <text x="{bx + box_w / 2.0:.1f}" y="{by + box_h - 10:.1f}" text-anchor="middle" '
-                f'font-family="{palette.font_body}" font-size="11" fill="{palette.subtext_ink}">{esc(node.sublabel[:26])}</text>'
+                f'font-family="{palette.font_body}" font-size="11" fill="{palette.subtext_ink}">{rich_svg_text(node.sublabel[:26])}</text>'
             )
 
     if diagram.callouts:
@@ -305,7 +305,7 @@ def render_annotated_or_math_svg(diagram: Diagram, style: str | None = None) -> 
                 seed="ann_callout",
                 hand_drawn=palette.hand_drawn,
             )
-            + f'\n  <text x="54" y="{cy + 28:.1f}" font-family="{palette.font_body}" font-size="13" fill="{palette.primary_ink}">Note: {esc(diagram.callouts[0].text[:86])}</text>'
+            + f'\n  <text x="54" y="{cy + 28:.1f}" font-family="{palette.font_body}" font-size="13" fill="{palette.primary_ink}">Note: {rich_svg_text(diagram.callouts[0].text[:86])}</text>'
         )
 
     parts.append("</svg>")

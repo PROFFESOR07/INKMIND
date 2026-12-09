@@ -1,8 +1,8 @@
 {% set a = payload.analogy %}
 <div class="analogy-card searchable-block">
-  <div class="analogy-header">💡 Analogy ({{ a.domain | replace('_', ' ') | title }}): {{ payload.scenario_html | safe if payload.scenario_html else a.scenario }}</div>
-  <div><strong>Mapping:</strong> {{ payload.mapping_html | safe if payload.mapping_html else a.mapping }}</div>
+  <div class="analogy-header">💡 Analogy ({{ a.domain | replace('_', ' ') | title }}): {{ payload.scenario_html | safe if payload.scenario_html else (a.scenario | inkmind_rich) }}</div>
+  <div><strong>Mapping:</strong> {{ payload.mapping_html | safe if payload.mapping_html else (a.mapping | inkmind_rich) }}</div>
   {% if a.limitations %}
-    <div class="analogy-limits"><strong>Limit:</strong> {{ payload.limits_html | safe if payload.limits_html else a.limitations }}</div>
+    <div class="analogy-limits"><strong>Limit:</strong> {{ payload.limits_html | safe if payload.limits_html else (a.limitations | inkmind_rich) }}</div>
   {% endif %}
 </div>

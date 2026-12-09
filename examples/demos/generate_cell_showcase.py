@@ -103,7 +103,7 @@ def build_cell_structure_demo() -> Notebook:
                                     "pregenerated_asset_path": cell_sketch,
                                 },
                                 "key_takeaway": "Internal membranes beat surface-to-volume bottlenecks and prevent chemical cross-talk.",
-                                "margin_note": "Remember r³ vs r²: internal folds multiply reaction surface!",
+                                "margin_note": "Remember r^3 vs r^2: internal folds multiply reaction surface!",
                             }
                         ],
                     },
@@ -134,8 +134,8 @@ def build_cell_structure_demo() -> Notebook:
                                         "latex": "\\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2} \\longrightarrow 6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} + \\sim 30\\text{–}32\\,\\mathrm{ATP}",
                                         "plain_text": "C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O + ~30-32 ATP",
                                         "variables": {
-                                            "C6H12O6": "Glucose fuel oxidized via glycolysis + TCA cycle",
-                                            "O2": "Terminal electron acceptor on inner mitochondrial membrane",
+                                            "C_6H_{12}O_6": "Glucose fuel oxidized via glycolysis + TCA cycle",
+                                            "O_2": "Terminal electron acceptor on inner mitochondrial membrane",
                                             "ATP": "Energy currency driving active transport & protein folding",
                                         },
                                     }

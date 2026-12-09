@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from inkmind.diagrams.svg_utils import (
-    esc,
     get_diagram_palette,
     render_centered_text,
+    rich_svg_text,
     sketch_rounded_rect,
     svg_header,
     wrap_lines,
@@ -79,7 +79,7 @@ def render_timeline_svg(diagram: Diagram, style: str | None = None) -> tuple[str
         if node.sublabel:
             parts.append(
                 f'  <text x="{cx:.1f}" y="{by + box_h - 8:.1f}" text-anchor="middle" '
-                f'font-family="{palette.font_mono}" font-size="10.5" fill="{palette.subtext_ink}">{esc(node.sublabel[:20])}</text>'
+                f'font-family="{palette.font_mono}" font-size="10.5" fill="{palette.subtext_ink}">{rich_svg_text(node.sublabel[:20])}</text>'
             )
 
     parts.append("</svg>")
